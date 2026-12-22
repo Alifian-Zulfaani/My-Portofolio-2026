@@ -16,7 +16,7 @@ Website portofolio pribadi modern, interaktif, dan berkinerja tinggi yang dibang
 - **🎨 Tailwind CSS v4 & Nuxt UI v4**: Menggunakan utilitas styling terbaru Tailwind v4 yang dikombinasikan dengan komponen elegan dari Nuxt UI v4 (warna primer `indigo` dan netral `slate`).
 - **📝 Headless CMS (Nuxt Content v3)**: Manajemen konten yang sangat mudah melalui file YAML dan Markdown. Seluruh data divalidasi menggunakan Zod schema di `content.config.ts`.
 - **🌓 Mode Gelap/Terang (Dark & Light Mode)**: Dukungan penuh tema gelap dan terang dengan deteksi preferensi sistem otomatis.
-- **🎬 Animasi Halus**: Animasi transisi dan interaksi mikro yang ditenagai oleh **Motion One** (`motion-v`).
+- **🎬 Animasi Halus & Ringan**: Animasi scroll-reveal menggunakan komponen reusable `RevealOnScroll` berbasis CSS + `IntersectionObserver` (menghormati `prefers-reduced-motion`).
 - **📸 Image Optimization**: Integrasi penanganan gambar menggunakan `@nuxt/image` dan skrip otomatisasi optimasi gambar berbasis **Sharp** untuk performa Lighthouse maksimal.
 - **🔍 SEO & OG Image**: Dukungan optimalisasi mesin pencari (SEO) bawaan serta pembuatan gambar pratayang sosial secara dinamis menggunakan `nuxt-og-image`.
 - **📱 Desain Responsif**: Tampilan yang dioptimalkan secara penuh untuk perangkat mobile, tablet, hingga desktop.
@@ -31,7 +31,7 @@ Website portofolio pribadi modern, interaktif, dan berkinerja tinggi yang dibang
 | **Styling & UI**       | [Tailwind CSS v4](https://tailwindcss.com/) & [Nuxt UI v4](https://ui.nuxt.com/) | Kerangka CSS utilitas modern dan komponen UI berbasis Tailwind CSS.                 |
 | **Bahasa Pemrograman** | [TypeScript](https://www.typescriptlang.org/)                                    | Superset JavaScript untuk penulisan kode yang lebih aman (_type-safe_).             |
 | **Konten (CMS)**       | [@nuxt/content v3](https://content.nuxt.com/) & Zod                              | Mengelola data berbasis berkas lokal (.yml & .md) dengan validasi skema.            |
-| **Animasi**            | [Motion-V (Motion One)](https://motion.dev/)                                     | Library animasi berperforma tinggi untuk transisi komponen yang interaktif.         |
+| **Animasi**            | CSS + `IntersectionObserver` (`RevealOnScroll`)                                    | Reveal animasi ringan tanpa overhead library animasi berat & mendukung `prefers-reduced-motion`. |
 | **Utility & State**    | [@vueuse/nuxt](https://vueuse.org/)                                              | Koleksi _composition utilities_ penting untuk Vue.                                  |
 | **Iconography**        | [@iconify/json](https://iconify.design/) (Lucide & Simple Icons)                 | Penyedia ikon modern terintegrasi dengan Nuxt UI.                                   |
 | **Image Compression**  | [Sharp](https://sharp.pixelplumbing.com/)                                        | Modul pemrosesan gambar berkinerja tinggi untuk konversi dan kompresi format WebP.  |
@@ -56,10 +56,11 @@ my-portofolio-2026/
 │   │   ├── BlogCard.vue    # Kartu artikel blog reusable (compact & full)
 │   │   ├── ColorModeButton.vue # Tombol toggle mode gelap/terang
 │   │   ├── ProjectCard.vue # Kartu proyek reusable (aksesibel & deteksi GitHub/GitLab)
+│   │   ├── RevealOnScroll.vue # Animasi scroll-reveal ringan berbasis IntersectionObserver
 │   │   ├── SectionHeader.vue # Header section dengan CTA opsional
 │   │   ├── SkillBadge.vue  # Lencana untuk menampilkan keahlian (skills)
 │   │   └── SocialLinks.vue # Daftar tautan sosial dari app.config.ts
-│   ├── composables/        # Composable reusable (usePageSeo, useBlogSearch)
+│   ├── composables/        # Composable reusable (usePageSeo, useBlogSearch, useJsonLd)
 │   ├── layouts/            # Layout struktur halaman
 │   │   └── default.vue     # Layout utama yang membungkus Navbar, konten, dan Footer
 │   ├── pages/              # Halaman-halaman rute situs web (Page Routes)
@@ -95,6 +96,10 @@ my-portofolio-2026/
 │   └── robots.txt          # File konfigurasi bot crawler (SEO)
 ├── scripts/                # Skrip otomatisasi pengembangan
 │   └── optimize-images.mjs # Skrip kompresi & optimasi gambar otomatis menggunakan Sharp
+├── server/                 # Endpoint server Nitro
+│   └── routes/
+│       └── sitemap.xml.ts  # Sitemap XML dinamis (halaman statis + artikel blog)
+├── .env.example            # Template env untuk NUXT_PUBLIC_SITE_URL produksi
 ├── content.config.ts       # Definisi Zod schema untuk memvalidasi berkas di folder `content/`
 ├── eslint.config.mjs       # Konfigurasi ESLint untuk standarisasi penulisan kode
 ├── nuxt.config.ts          # Berkas konfigurasi utama Nuxt (modules, routing, css)

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // ============================================================
 // REVEAL ON SCROLL — Lightweight CSS + IntersectionObserver reveal
-// Replaces motion-v (~120 KB JS + heavy bootup/layout thrashing)
+// Lightweight CSS + IntersectionObserver scroll reveal
 // Respects prefers-reduced-motion automatically
 // ============================================================
 

@@ -35,6 +35,28 @@ usePageSeo(page.value)
 
 const requestUrl = useRequestURL()
 const articleLink = computed(() => requestUrl.href)
+const config = useRuntimeConfig()
+const siteUrl = (config.public.siteUrl || '').replace(/\/$/, '')
+const articleUrl = siteUrl ? `${siteUrl}${route.path}` : requestUrl.href
+const articleImage = page.value.image
+  ? (siteUrl && page.value.image.startsWith('/') ? `${siteUrl}${page.value.image}` : page.value.image)
+  : undefined
+
+useJsonLd('blog-posting', {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: page.value.title,
+  description: page.value.description,
+  datePublished: page.value.date ? new Date(page.value.date).toISOString() : undefined,
+  url: articleUrl,
+  ...(articleImage ? { image: articleImage } : {}),
+  author: page.value.author?.name
+    ? {
+        '@type': 'Person',
+        name: page.value.author.name
+      }
+    : undefined
+})
 </script>
 
 <template>

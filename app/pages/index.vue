@@ -16,7 +16,22 @@ if (!page.value) {
   });
 }
 
+const { global, footer } = useAppConfig();
+const config = useRuntimeConfig();
+const siteUrl = (config.public.siteUrl || "").replace(/\/$/, "");
+
 usePageSeo(page.value);
+
+useJsonLd("person", {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: global.name,
+  jobTitle: global.role,
+  email: `mailto:${global.email}`,
+  description: page.value?.seo?.description || page.value?.description,
+  ...(siteUrl ? { url: `${siteUrl}/`, image: `${siteUrl}${global.picture?.light}` } : {}),
+  sameAs: (footer?.links || []).map((link) => link.to).filter(Boolean),
+});
 </script>
 
 <template>

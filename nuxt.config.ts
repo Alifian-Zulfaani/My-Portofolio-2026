@@ -18,6 +18,16 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
 
   // ============================================================
+  // RUNTIME CONFIG — Set NUXT_PUBLIC_SITE_URL in production env
+  // Used for canonical URLs, absolute OG images, JSON-LD & sitemap.xml
+  // ============================================================
+  runtimeConfig: {
+    public: {
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || ''
+    }
+  },
+
+  // ============================================================
   // IMAGE OPTIMIZATION — @nuxt/image config
   // ============================================================
   image: {
