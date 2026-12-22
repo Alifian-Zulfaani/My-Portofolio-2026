@@ -11,7 +11,7 @@ defineProps<{
 </script>
 
 <template>
-  <div>
+  <div v-if="page.testimonials?.length">
     <Motion
       :initial="{ opacity: 0, transform: 'translateY(20px)' }"
       :while-in-view="{ opacity: 1, transform: 'translateY(0)' }"

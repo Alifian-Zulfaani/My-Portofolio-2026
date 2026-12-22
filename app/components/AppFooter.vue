@@ -27,7 +27,7 @@ const { footer, global } = useAppConfig()
             {{ global.name }}
           </NuxtLink>
           <p class="mt-3 text-sm text-muted leading-relaxed">
-            Building clean, modern, and performant web experiences with passion and precision.
+            {{ footer.tagline }}
           </p>
         </div>
 
@@ -56,13 +56,7 @@ const { footer, global } = useAppConfig()
           <h3 class="text-sm font-semibold text-highlighted mb-4">
             Connect
           </h3>
-          <div class="flex items-center gap-1">
-            <UButton
-              v-for="(link, index) of footer?.links"
-              :key="index"
-              v-bind="{ size: 'sm', color: 'neutral', variant: 'ghost', ...link }"
-            />
-          </div>
+          <SocialLinks size="sm" />
           <a
             :href="`mailto:${global.email}`"
             class="mt-3 inline-block text-sm text-muted transition-colors hover:text-primary"

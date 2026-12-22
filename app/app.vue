@@ -36,23 +36,7 @@ useSeoMeta({
   twitterCard: "summary_large_image",
 });
 
-// Fetch navigation & search data untuk blog (prerendered di server agar client tidak unduh sqlite3.wasm)
-const [{ data: navigation }, { data: files }] = await Promise.all([
-  useAsyncData(
-    "navigation",
-    () => queryCollectionNavigation("blog"),
-    {
-      default: () => [],
-    },
-  ),
-  useAsyncData(
-    "search",
-    () => queryCollectionSearchSections("blog"),
-    {
-      default: () => [],
-    },
-  ),
-]);
+const { navigation, files } = await useBlogSearch();
 
 provide("navigation", navigation);
 </script>

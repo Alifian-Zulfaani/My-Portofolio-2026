@@ -7,7 +7,7 @@
 
 import type { IndexCollectionItem } from '@nuxt/content'
 
-const { footer, global } = useAppConfig()
+const { global } = useAppConfig()
 
 defineProps<{
   page: IndexCollectionItem
@@ -26,7 +26,7 @@ defineProps<{
             :transition="{ duration: 0.5 }"
           >
             <p class="text-sm font-medium text-primary mb-2">
-              👋 Hello, I'm
+              {{ page.hero.greeting || "👋 Hello, I'm" }}
             </p>
           </Motion>
 
@@ -62,7 +62,9 @@ defineProps<{
               class="mt-6 flex flex-wrap items-center gap-3"
             >
               <UButton
-                v-bind="page.hero.links[0]"
+                v-for="(link, index) in page.hero.links"
+                :key="index"
+                v-bind="link"
                 size="lg"
               />
               <UButton
@@ -70,20 +72,12 @@ defineProps<{
                 variant="soft"
                 size="lg"
                 class="gap-2"
-                :to="global.available ? global.meetingLink : ''"
-                :label="global.available ? 'Available for hire' : 'Not available'"
+                :to="global.available ? global.meetingLink : undefined"
+                :disabled="!global.available"
+                :label="global.available ? global.availableLabel : global.unavailableLabel"
               >
                 <template #leading>
-                  <span class="relative flex size-2">
-                    <span
-                      class="absolute inline-flex size-full rounded-full opacity-75"
-                      :class="global.available ? 'bg-success animate-ping motion-reduce:animate-none' : 'bg-error'"
-                    />
-                    <span
-                      class="relative inline-flex size-2 scale-90 rounded-full"
-                      :class="global.available ? 'bg-success' : 'bg-error'"
-                    />
-                  </span>
+                  <AvailabilityBadge :available="global.available" />
                 </template>
               </UButton>
             </div>
@@ -95,13 +89,10 @@ defineProps<{
             :animate="{ opacity: 1, transform: 'translateY(0)' }"
             :transition="{ duration: 0.5, delay: 0.4 }"
           >
-            <div class="mt-5 flex items-center gap-1">
-              <UButton
-                v-for="(link, index) of footer?.links"
-                :key="index"
-                v-bind="{ size: 'md', color: 'neutral', variant: 'ghost', ...link }"
-              />
-            </div>
+            <SocialLinks
+              size="md"
+              class="mt-5"
+            />
           </Motion>
         </div>
 

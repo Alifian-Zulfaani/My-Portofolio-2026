@@ -19,14 +19,7 @@ useSeoMeta({
   description: 'We are sorry but this page could not be found.'
 })
 
-const [{ data: navigation }, { data: files }] = await Promise.all([
-  useAsyncData('navigation', () => queryCollectionNavigation('blog'), {
-    default: () => []
-  }),
-  useAsyncData('search', () => queryCollectionSearchSections('blog'), {
-    default: () => []
-  })
-])
+const { navigation, files } = await useBlogSearch()
 </script>
 
 <template>

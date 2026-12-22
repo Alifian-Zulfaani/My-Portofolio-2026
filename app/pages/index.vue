@@ -16,12 +16,7 @@ if (!page.value) {
   });
 }
 
-useSeoMeta({
-  title: page.value?.seo.title || page.value?.title,
-  ogTitle: page.value?.seo.title || page.value?.title,
-  description: page.value?.seo.description || page.value?.description,
-  ogDescription: page.value?.seo.description || page.value?.description,
-});
+usePageSeo(page.value);
 </script>
 
 <template>
@@ -53,12 +48,15 @@ useSeoMeta({
       </UContainer>
     </section>
 
-    <!-- Testimonials -->
-    <!-- <section class="border-b border-default/50">
+    <!-- Testimonials (rendered only when real testimonials exist in content/index.yml) -->
+    <section
+      v-if="page.testimonials?.length"
+      class="border-b border-default/50"
+    >
       <UContainer class="py-16 sm:py-20">
         <LandingTestimonials :page />
       </UContainer>
-    </section> -->
+    </section>
 
     <!-- FAQ -->
     <section>

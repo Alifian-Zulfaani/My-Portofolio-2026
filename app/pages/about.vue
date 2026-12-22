@@ -19,12 +19,7 @@ if (!page.value) {
 
 const { global } = useAppConfig()
 
-useSeoMeta({
-  title: page.value?.seo?.title || page.value?.title,
-  ogTitle: page.value?.seo?.title || page.value?.title,
-  description: page.value?.seo?.description || page.value?.description,
-  ogDescription: page.value?.seo?.description || page.value?.description
-})
+usePageSeo(page.value)
 </script>
 
 <template>
@@ -64,20 +59,13 @@ useSeoMeta({
               </p>
 
               <!-- Availability badge -->
-              <div class="mt-4 flex items-center justify-center gap-2">
-                <span class="relative flex size-2">
-                  <span
-                    class="absolute inline-flex size-full rounded-full opacity-75"
-                    :class="global.available ? 'bg-success animate-ping motion-reduce:animate-none' : 'bg-error'"
-                  />
-                  <span
-                    class="relative inline-flex size-2 scale-90 rounded-full"
-                    :class="global.available ? 'bg-success' : 'bg-error'"
-                  />
-                </span>
-                <span class="text-xs font-medium" :class="global.available ? 'text-success' : 'text-error'">
-                  {{ global.available ? 'Available for hire' : 'Not available' }}
-                </span>
+              <div class="mt-4 flex items-center justify-center">
+                <AvailabilityBadge
+                  :available="global.available"
+                  show-label
+                  :available-label="global.availableLabel"
+                  :unavailable-label="global.unavailableLabel"
+                />
               </div>
 
               <!-- Contact buttons -->

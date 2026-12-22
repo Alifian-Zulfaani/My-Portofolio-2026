@@ -3,7 +3,7 @@
 [![Nuxt 4](https://img.shields.io/badge/Nuxt-4.x-00DC82?style=for-the-badge&logo=nuxt.js&logoColor=white)](https://nuxt.com/)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4.0-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Nuxt UI v4](https://img.shields.io/badge/Nuxt_UI-v4.x-00C58E?style=for-the-badge&logo=nuxtdotjs&logoColor=white)](https://ui.nuxt.com/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vue 3](https://img.shields.io/badge/Vue-3.x-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white)](https://vuejs.org/)
 
 Website portofolio pribadi modern, interaktif, dan berkinerja tinggi yang dibangun menggunakan **Nuxt 4** dan **Nuxt Content v3**. Portofolio ini dirancang untuk menampilkan profil profesional, pengalaman kerja, proyek yang telah dikerjakan, serta tulisan artikel (blog) dalam satu platform terintegrasi dengan performa optimal.
@@ -52,8 +52,14 @@ my-portofolio-2026/
 │   │   ├── landing/        # Komponen khusus halaman utama (Hero, About, Experience, dll.)
 │   │   ├── AppFooter.vue   # Komponen Footer global
 │   │   ├── AppNavbar.vue   # Komponen Header/Navbar global dan responsif
+│   │   ├── AvailabilityBadge.vue # Indikator status ketersediaan
+│   │   ├── BlogCard.vue    # Kartu artikel blog reusable (compact & full)
 │   │   ├── ColorModeButton.vue # Tombol toggle mode gelap/terang
-│   │   └── SkillBadge.vue  # Lencana untuk menampilkan keahlian (skills)
+│   │   ├── ProjectCard.vue # Kartu proyek reusable (aksesibel & deteksi GitHub/GitLab)
+│   │   ├── SectionHeader.vue # Header section dengan CTA opsional
+│   │   ├── SkillBadge.vue  # Lencana untuk menampilkan keahlian (skills)
+│   │   └── SocialLinks.vue # Daftar tautan sosial dari app.config.ts
+│   ├── composables/        # Composable reusable (usePageSeo, useBlogSearch)
 │   ├── layouts/            # Layout struktur halaman
 │   │   └── default.vue     # Layout utama yang membungkus Navbar, konten, dan Footer
 │   ├── pages/              # Halaman-halaman rute situs web (Page Routes)
@@ -63,7 +69,7 @@ my-portofolio-2026/
 │   │   ├── about.vue       # Halaman profil lengkap ("About Me")
 │   │   ├── index.vue       # Halaman utama (Home Page)
 │   │   └── projects.vue    # Halaman showcase proyek-proyek
-│   ├── utils/              # Fungsi helper utilitas aplikasi
+│   ├── utils/              # Fungsi helper utilitas (clipboard, date, links, repo)
 │   ├── app.config.ts       # Konfigurasi data personal, tema warna, dan tautan sosial
 │   ├── app.vue             # Komponen root aplikasi
 │   └── error.vue           # Halaman penanganan error kustom (404, 500, dll.)
@@ -210,9 +216,10 @@ node scripts/optimize-images.mjs
 ```
 
 **Fungsi Skrip:**
-- Mengompresi tangkapan layar proyek di `public/project/` (lebar maks 800px, kualitas 80%).
-- Mengompresi aset gambar Marquee di `public/hero/` (lebar maks 400px, kualitas 75%).
-- Mengompresi foto profil di `public/photo/` (lebar maks 600px, kualitas 80%).
+- Mengompresi tangkapan layar proyek di `public/project/` (maks 800x800, kualitas 80%).
+- Mengompresi aset gambar Marquee di `public/hero/` (maks 400x400, kualitas 75%).
+- Mengompresi foto profil & galeri di `public/about/` (maks 800x800, kualitas 80%).
+- Mengompresi gambar sampul artikel di `public/blog/` (maks 1200x800, kualitas 80%).
 
 ---
 

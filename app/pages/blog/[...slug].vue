@@ -31,26 +31,10 @@ defineOgImage({
   url: page.value.image || '/about/me.webp'
 })
 
-const title = page.value?.seo?.title || page.value?.title
-const description = page.value?.seo?.description || page.value?.description
-
-useSeoMeta({
-  title,
-  description,
-  ogDescription: description,
-  ogTitle: title
-})
+usePageSeo(page.value)
 
 const requestUrl = useRequestURL()
 const articleLink = computed(() => requestUrl.href)
-
-const formatDate = (dateString: string | Date) => {
-  return new Date(dateString).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric'
-  })
-}
 </script>
 
 <template>

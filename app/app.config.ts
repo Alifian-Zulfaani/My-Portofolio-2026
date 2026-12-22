@@ -16,7 +16,9 @@ export default defineAppConfig({
     },
     meetingLink: 'https://wa.me/6285740636055',
     email: 'alifianzulfaani27@gmail.com',
-    available: true
+    available: true,
+    availableLabel: 'Available for hire',
+    unavailableLabel: 'Not available'
   },
 
   // Nuxt UI color config
@@ -36,6 +38,7 @@ export default defineAppConfig({
 
   // Footer config — dipakai oleh AppFooter component
   footer: {
+    tagline: 'Building clean, modern, and performant web experiences with passion and precision.',
     credits: `Crafted with Nuxt & ❤️ • © ${new Date().getFullYear()} Alifian Zulfaani`,
     colorMode: false,
     links: [{

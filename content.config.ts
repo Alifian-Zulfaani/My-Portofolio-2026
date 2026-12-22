@@ -53,10 +53,12 @@ export default defineContentConfig({
       source: 'index.yml',
       schema: z.object({
         hero: z.object({
+          greeting: z.string().optional(),
           links: z.array(createButtonSchema()),
           images: z.array(createImageSchema())
         }),
         about: createBaseSchema(),
+        projects: createBaseSchema(),
         experience: createBaseSchema().extend({
           items: z.array(z.object({
             date: z.string(),
@@ -69,7 +71,7 @@ export default defineContentConfig({
             })
           }))
         }),
-        testimonials: z.array(createTestimonialSchema()),
+        testimonials: z.array(createTestimonialSchema()).optional(),
         blog: createBaseSchema(),
         faq: createBaseSchema().extend({
           categories: z.array(

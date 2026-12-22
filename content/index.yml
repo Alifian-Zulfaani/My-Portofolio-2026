@@ -4,6 +4,7 @@ seo:
 title: "Alifian Zulfaani Full Stack Developer"
 description: "I craft modern web experiences where clean code meets beautiful design. Passionate about building performant applications that make a difference."
 hero:
+  greeting: "👋 Hello, I'm"
   links:
     - label: "View My Work"
       to: /projects
@@ -35,49 +36,30 @@ about:
 experience:
   title: Work Experience
   items:
-    - position: "Frontend Developer at"
+    - position: "Frontend Developer"
       date: "2025 - Present"
       company:
         name: Esoftdream Solusi Bisnis
         logo: "i-simple-icons-e"
         url: "https://esoftdream.net"
         color: "#00DC82"
-    - position: "Frontend Developer at"
+    - position: "Frontend Developer"
       date: "2025 - 2026"
       company:
         name: PT Synarch Sistem Teknologi
         logo: "i-simple-icons-raycast"
         url: "https://synarchdigital.com"
         color: "#FF6363"
-    - position: "Full Stack Developer at"
+    - position: "Full Stack Developer"
       date: "2024 - 2026"
       company:
         name: Semesta IT
         logo: "i-simple-icons-linear"
         url: "https://semesta-it.com"
         color: "#5E6AD2"
-testimonials:
-  - quote: "Alifian's approach to development completely transformed our product. He has a rare ability to balance clean architecture with beautiful UI. The rebuild not only improved performance by 60%, but it reduced our bug reports significantly and streamlined our entire workflow."
-    author:
-      name: "Sarah Chen"
-      description: "Product Director at Bloom Finance"
-      avatar:
-        src: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=40&h=40&q=80"
-        srcset: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=80&h=80&q=80 2x"
-  - quote: "Working with Alifian was the best decision we made for our startup. He didn't just write code—he challenged our assumptions, thought through edge cases, and created an architecture that truly scales. His full-stack expertise meant we moved twice as fast as expected."
-    author:
-      name: "Michael Rodriguez"
-      description: "Co-founder of Wavelength Music"
-      avatar:
-        src: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=40&h=40&q=80"
-        srcset: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=80&h=80&q=80 2x"
-  - quote: "Alifian stands out in his ability to translate complex requirements into elegant solutions. His work on our platform wasn't just technically sound—it fundamentally improved how users interact with our data. He approaches each problem with both creativity and analytical rigor."
-    author:
-      name: "Dr. Aisha Johnson"
-      description: "Chief Innovation Officer at GreenTech Solutions"
-      avatar:
-        src: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=40&h=40&q=80"
-        srcset: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=80&h=80&q=80 2x"
+projects:
+  title: "Featured Projects"
+  description: "Some highlights from my recent work"
 blog:
   title: "Latest Articles"
   description: "Some of my recent thoughts"
