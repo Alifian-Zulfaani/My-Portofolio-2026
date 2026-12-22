@@ -18,7 +18,7 @@ if (!page.value) {
 }
 
 const { data: projects } = await useAsyncData("projects", () => {
-  return queryCollection("projects").all();
+  return queryCollection("projects").order("date", "DESC").all();
 });
 
 const { global } = useAppConfig();
@@ -99,7 +99,7 @@ useSeoMeta({
                 <span
                   class="absolute top-3 right-3 rounded-full bg-black/50 backdrop-blur-sm px-2.5 py-1 text-xs text-white font-medium"
                 >
-                  {{ new Date(project.date).getFullYear() }}
+                  {{ project.date }}
                 </span>
               </div>
 

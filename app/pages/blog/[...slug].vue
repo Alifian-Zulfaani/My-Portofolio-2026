@@ -27,15 +27,9 @@ const blogNavigation = computed(() => navigation.value.find(item => item.path ==
 
 const breadcrumb = computed(() => mapContentNavigation(findPageBreadcrumb(blogNavigation?.value, page.value?.path)).map(({ icon, ...link }) => link))
 
-if (page.value.image) {
-  defineOgImage({ url: page.value.image })
-} else {
-  defineOgImageComponent('Blog', {
-    headline: breadcrumb.value.map(item => item.label).join(' > ')
-  }, {
-    fonts: ['Geist:400', 'Geist:600']
-  })
-}
+defineOgImage({
+  url: page.value.image || '/about/me.webp'
+})
 
 const title = page.value?.seo?.title || page.value?.title
 const description = page.value?.seo?.description || page.value?.description
@@ -47,9 +41,10 @@ useSeoMeta({
   ogTitle: title
 })
 
-const articleLink = computed(() => `${window?.location}`)
+const requestUrl = useRequestURL()
+const articleLink = computed(() => requestUrl.href)
 
-const formatDate = (dateString: string) => {
+const formatDate = (dateString: string | Date) => {
   return new Date(dateString).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'short',
@@ -59,7 +54,7 @@ const formatDate = (dateString: string) => {
 </script>
 
 <template>
-  <UMain class="mt-20 px-2">
+  <div class="mt-20 px-2">
     <UContainer class="relative min-h-screen max-w-4xl">
       <UPage v-if="page">
         <!-- Back link -->
@@ -135,5 +130,5 @@ const formatDate = (dateString: string) => {
         </UPageBody>
       </UPage>
     </UContainer>
-  </UMain>
+  </div>
 </template>

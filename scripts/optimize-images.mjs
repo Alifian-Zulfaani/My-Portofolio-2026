@@ -6,9 +6,11 @@
  */
 
 import sharp from 'sharp'
-import { readdir, stat, mkdir } from 'fs/promises'
+import { readdir, stat, mkdir, readFile, writeFile } from 'fs/promises'
 import { join, parse, extname } from 'path'
 import { fileURLToPath } from 'url'
+
+sharp.cache(false)
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url))
 const PUBLIC_DIR = join(__dirname, '..', 'public')
@@ -23,6 +25,7 @@ const configs = [
     inputDir: join(PUBLIC_DIR, 'project'),
     outputDir: join(PUBLIC_DIR, 'project'),
     maxWidth: 800,
+    maxHeight: 800,
     quality: 80,
     format: 'webp'
   },
@@ -30,15 +33,26 @@ const configs = [
     name: 'Hero Marquee Images',
     inputDir: join(PUBLIC_DIR, 'hero'),
     outputDir: join(PUBLIC_DIR, 'hero'),
-    maxWidth: 400,  // Displayed at 180x180, 400 is 2x for retina
+    maxWidth: 400, // Displayed at 180x180, 400 is ~2x for retina
+    maxHeight: 400,
     quality: 75,
     format: 'webp'
   },
   {
-    name: 'Profile Photos',
-    inputDir: join(PUBLIC_DIR, 'photo'),
-    outputDir: join(PUBLIC_DIR, 'photo'),
-    maxWidth: 600,  // Displayed at max 288px, 600 is 2x for retina
+    name: 'About & Profile Photos',
+    inputDir: join(PUBLIC_DIR, 'about'),
+    outputDir: join(PUBLIC_DIR, 'about'),
+    maxWidth: 800,
+    maxHeight: 800,
+    quality: 80,
+    format: 'webp'
+  },
+  {
+    name: 'Blog Cover Images',
+    inputDir: join(PUBLIC_DIR, 'blog'),
+    outputDir: join(PUBLIC_DIR, 'blog'),
+    maxWidth: 1200,
+    maxHeight: 800,
     quality: 80,
     format: 'webp'
   }
@@ -87,24 +101,39 @@ async function optimizeImages(config) {
     const outputPath = join(config.outputDir, `${name}.${config.format}`)
 
     try {
-      const beforeSize = await getFileSize(inputPath)
+      const inputBuffer = await readFile(inputPath)
+      const beforeSize = inputBuffer.length
+      const meta = await sharp(inputBuffer).metadata()
       totalBefore += beforeSize
 
-      await sharp(inputPath)
-        .resize(config.maxWidth, config.maxWidth, {
+      const maxH = config.maxHeight ?? config.maxWidth
+      const needsResize = (meta.width && meta.width > config.maxWidth) || (meta.height && meta.height > maxH)
+
+      if (meta.format === 'webp' && !needsResize) {
+        totalAfter += beforeSize
+        console.log(`  ⏭️  ${file} (already optimized WebP ${meta.width}x${meta.height}, ${formatBytes(beforeSize)})`)
+        continue
+      }
+
+      const buffer = await sharp(inputBuffer)
+        .rotate()
+        .resize(config.maxWidth, maxH, {
           fit: 'inside',
           withoutEnlargement: true
         })
         .webp({ quality: config.quality })
-        .toFile(outputPath)
+        .toBuffer()
+
+      await writeFile(outputPath, buffer)
 
       const afterSize = await getFileSize(outputPath)
       totalAfter += afterSize
 
       const savings = ((1 - afterSize / beforeSize) * 100).toFixed(1)
-      console.log(`  ✅ ${file} → ${name}.${config.format}`)
+      console.log(`  ✅ ${file} (${meta.format} ${meta.width}x${meta.height}) → ${name}.${config.format}`)
       console.log(`     ${formatBytes(beforeSize)} → ${formatBytes(afterSize)} (${savings}% smaller)`)
     } catch (err) {
+      totalAfter += await getFileSize(inputPath).catch(() => 0)
       console.error(`  ❌ Error processing ${file}:`, err.message)
     }
   }

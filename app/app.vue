@@ -26,8 +26,13 @@ useHead({
 });
 
 useSeoMeta({
-  titleTemplate: "%s - Alifian Zulfaani Portfolio",
-  ogImage: "/hero/alif.png",
+  titleTemplate: (title) => {
+    if (!title) return "Alifian Zulfaani - Full Stack Developer";
+    return title.includes("Alifian Zulfaani")
+      ? title
+      : `${title} - Alifian Zulfaani`;
+  },
+  ogImage: "/about/me.webp",
   twitterCard: "summary_large_image",
 });
 
@@ -53,6 +58,8 @@ const [{ data: navigation }, { data: files }] = await Promise.all([
     },
   ),
 ]);
+
+provide("navigation", navigation);
 </script>
 
 <template>
