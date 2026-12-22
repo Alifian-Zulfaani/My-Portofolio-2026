@@ -5,13 +5,12 @@
 
 /* ============================================================
    DESIGN SYSTEM — Font & Theme
-   Menggunakan Inter (sans) + Playfair Display (serif accent)
-   Warna primary: indigo (beda dari original yang pakai blue)
+   Menggunakan Inter (sans)
+   Warna primary: indigo
    ============================================================ */
 
 @theme static {
   --font-sans: 'Inter', sans-serif;
-  --font-serif: 'Playfair Display', serif;
 }
 
 :root {

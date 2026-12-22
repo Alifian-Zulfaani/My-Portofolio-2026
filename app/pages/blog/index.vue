@@ -68,11 +68,17 @@ useSeoMeta({
             >
               <!-- Image -->
               <div class="overflow-hidden aspect-video">
-                <img
+                <NuxtImg
                   :src="post.image"
                   :alt="post.title"
+                  width="600"
+                  height="338"
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px"
+                  format="webp"
+                  loading="lazy"
+                  decoding="async"
                   class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-                >
+                />
               </div>
 
               <!-- Content -->
@@ -84,9 +90,9 @@ useSeoMeta({
                   <span v-if="post.minRead">• {{ post.minRead }} min read</span>
                 </div>
 
-                <h3 class="font-semibold text-highlighted group-hover:text-primary transition-colors line-clamp-2">
+                <h2 class="font-semibold text-highlighted group-hover:text-primary transition-colors line-clamp-2">
                   {{ post.title }}
-                </h3>
+                </h2>
                 <p class="mt-2 text-sm text-muted line-clamp-2 flex-1">
                   {{ post.description }}
                 </p>

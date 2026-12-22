@@ -23,12 +23,6 @@ const { data: projects } = await useAsyncData("projects", () => {
 
 const { global } = useAppConfig();
 
-const openProject = (url: string | undefined) => {
-  if (url && import.meta.client) {
-    window.open(url, '_blank');
-  }
-};
-
 useSeoMeta({
   title: page.value?.seo?.title || page.value?.title,
   ogTitle: page.value?.seo?.title || page.value?.title,
@@ -53,11 +47,15 @@ useSeoMeta({
         <template #links>
           <div v-if="page.links" class="flex items-center gap-2">
             <UButton
-              :label="page.links[0]?.label"
-              :to="global.meetingLink"
+              v-if="page.links[0]"
               v-bind="page.links[0]"
+              :to="global.meetingLink"
             />
-            <UButton :to="`mailto:${global.email}`" v-bind="page.links[1]" />
+            <UButton
+              v-if="page.links[1]"
+              v-bind="page.links[1]"
+              :to="`mailto:${global.email}`"
+            />
           </div>
         </template>
       </UPageHero>
@@ -77,18 +75,20 @@ useSeoMeta({
             :transition="{ delay: 0.15 * index, duration: 0.4 }"
             :in-view-options="{ once: true }"
           >
-            <div
-              class="group relative block overflow-hidden rounded-xl border border-default bg-elevated/40 transition-all duration-300 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 cursor-pointer"
-              @click="openProject(project.url)"
+            <article
+              class="group relative block overflow-hidden rounded-xl border border-default bg-elevated/40 transition-all duration-300 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5"
             >
               <!-- Image -->
               <div class="relative overflow-hidden aspect-video">
-                <img
+                <NuxtImg
                   :src="project.image"
                   :alt="project.title"
                   width="800"
                   height="450"
+                  sizes="(max-width: 767px) 100vw, 600px"
+                  format="webp"
                   loading="lazy"
+                  decoding="async"
                   class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div
@@ -116,11 +116,18 @@ useSeoMeta({
                   </span>
                 </div>
 
-                <h3
+                <h2
                   class="text-lg font-semibold text-highlighted group-hover:text-primary transition-colors"
                 >
-                  {{ project.title }}
-                </h3>
+                  <a
+                    :href="project.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary focus-visible:after:rounded-xl after:absolute after:inset-0"
+                  >
+                    {{ project.title }}
+                  </a>
+                </h2>
                 <p class="mt-2 text-sm text-muted line-clamp-3">
                   {{ project.description }}
                 </p>
@@ -139,15 +146,14 @@ useSeoMeta({
                     :href="project.github"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="flex items-center gap-1.5 text-xs text-muted hover:text-highlighted transition-colors z-10"
-                    @click.stop
+                    class="relative z-10 flex items-center gap-1.5 text-xs text-muted hover:text-highlighted transition-colors"
                   >
                     <UIcon name="i-simple-icons-github" class="size-4" />
                     <span>Source Code</span>
                   </a>
                 </div>
               </div>
-            </div>
+            </article>
           </Motion>
         </div>
       </UPageSection>

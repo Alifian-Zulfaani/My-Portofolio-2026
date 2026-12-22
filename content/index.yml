@@ -10,23 +10,23 @@ hero:
       color: "neutral"
   images:
     - src: /hero/random-1.webp
-      alt: Random Image 1
+      alt: ""
     - src: /hero/random-2.webp
-      alt: Random Image 2
+      alt: ""
     - src: /hero/random-3.webp
-      alt: Random Image 3
+      alt: ""
     - src: /hero/random-4.webp
-      alt: Random Image 4
+      alt: ""
     - src: /hero/random-5.webp
-      alt: Random Image 5
+      alt: ""
     - src: /hero/random-6.webp
-      alt: Random Image 6
+      alt: ""
     - src: /hero/random-7.webp
-      alt: Random Image 7
+      alt: ""
     - src: /hero/random-8.webp
-      alt: Random Image 8
+      alt: ""
     - src: /hero/random-9.webp
-      alt: Random Image 9
+      alt: ""
 about:
   title: "About Me"
   description: |

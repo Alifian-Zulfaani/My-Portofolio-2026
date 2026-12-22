@@ -36,7 +36,10 @@ const { footer, global } = useAppConfig()
           <h3 class="text-sm font-semibold text-highlighted mb-4">
             Quick Links
           </h3>
-          <nav class="flex flex-col gap-2">
+          <nav
+            aria-label="Quick links"
+            class="flex flex-col gap-2"
+          >
             <NuxtLink
               v-for="link in navLinks"
               :key="link.label"
@@ -60,9 +63,12 @@ const { footer, global } = useAppConfig()
               v-bind="{ size: 'sm', color: 'neutral', variant: 'ghost', ...link }"
             />
           </div>
-          <p class="mt-3 text-sm text-muted">
+          <a
+            :href="`mailto:${global.email}`"
+            class="mt-3 inline-block text-sm text-muted transition-colors hover:text-primary"
+          >
             {{ global.email }}
-          </p>
+          </a>
         </div>
       </div>
 

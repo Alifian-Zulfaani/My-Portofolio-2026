@@ -36,25 +36,20 @@ useSeoMeta({
   twitterCard: "summary_large_image",
 });
 
-// Fetch navigation & search data untuk blog
+// Fetch navigation & search data untuk blog (prerendered di server agar client tidak unduh sqlite3.wasm)
 const [{ data: navigation }, { data: files }] = await Promise.all([
   useAsyncData(
     "navigation",
-    () => {
-      return Promise.all([queryCollectionNavigation("blog")]);
-    },
+    () => queryCollectionNavigation("blog"),
     {
-      transform: (data) => data.flat(),
+      default: () => [],
     },
   ),
-  useLazyAsyncData(
+  useAsyncData(
     "search",
-    () => {
-      return Promise.all([queryCollectionSearchSections("blog")]);
-    },
+    () => queryCollectionSearchSections("blog"),
     {
-      server: false,
-      transform: (data) => data.flat(),
+      default: () => [],
     },
   ),
 ]);

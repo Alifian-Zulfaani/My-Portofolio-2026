@@ -20,26 +20,17 @@ useSeoMeta({
 })
 
 const [{ data: navigation }, { data: files }] = await Promise.all([
-  useAsyncData('navigation', () => {
-    return Promise.all([
-      queryCollectionNavigation('blog')
-    ])
-  }, {
-    transform: data => data.flat()
+  useAsyncData('navigation', () => queryCollectionNavigation('blog'), {
+    default: () => []
   }),
-  useLazyAsyncData('search', () => {
-    return Promise.all([
-      queryCollectionSearchSections('blog')
-    ])
-  }, {
-    server: false,
-    transform: data => data.flat()
+  useAsyncData('search', () => queryCollectionSearchSections('blog'), {
+    default: () => []
   })
 ])
 </script>
 
 <template>
-  <div>
+  <UApp>
     <AppNavbar :links="navLinks" />
 
     <UMain>
@@ -61,7 +52,5 @@ const [{ data: navigation }, { data: files }] = await Promise.all([
         :fuse="{ resultLimit: 42 }"
       />
     </ClientOnly>
-
-    <UToaster />
-  </div>
+  </UApp>
 </template>

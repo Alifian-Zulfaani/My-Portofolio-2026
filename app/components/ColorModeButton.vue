@@ -14,7 +14,9 @@ const switchTheme = () => {
 }
 
 const startViewTransition = (event: MouseEvent) => {
-  if (!document.startViewTransition) {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  if (!document.startViewTransition || prefersReducedMotion) {
     switchTheme()
     return
   }
@@ -61,7 +63,7 @@ const startViewTransition = (event: MouseEvent) => {
       @click="startViewTransition"
     />
     <template #fallback>
-      <div class="size-4" />
+      <div class="size-8" />
     </template>
   </ClientOnly>
 </template>

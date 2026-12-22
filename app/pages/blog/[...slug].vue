@@ -84,7 +84,14 @@ const formatDate = (dateString: string | Date) => {
           <NuxtImg
             :src="page.image"
             :alt="page.title"
-            class="rounded-xl w-full h-[300px] object-cover object-center shadow-lg"
+            width="1200"
+            height="800"
+            sizes="(max-width: 896px) 100vw, 896px"
+            format="webp"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="rounded-xl w-full aspect-video max-h-[420px] object-cover object-center shadow-lg"
           />
 
           <!-- Title -->

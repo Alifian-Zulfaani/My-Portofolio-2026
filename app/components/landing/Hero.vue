@@ -77,7 +77,7 @@ defineProps<{
                   <span class="relative flex size-2">
                     <span
                       class="absolute inline-flex size-full rounded-full opacity-75"
-                      :class="global.available ? 'bg-success animate-ping' : 'bg-error'"
+                      :class="global.available ? 'bg-success animate-ping motion-reduce:animate-none' : 'bg-error'"
                     />
                     <span
                       class="relative inline-flex size-2 scale-90 rounded-full"
@@ -115,13 +115,16 @@ defineProps<{
             <div class="relative">
               <!-- Gradient glow behind image -->
               <div class="absolute -inset-2 rounded-3xl bg-gradient-to-br from-primary/30 via-primary/10 to-transparent blur-xl" />
-              <img
+              <NuxtImg
                 :src="global.picture?.light"
                 :alt="global.picture?.alt"
                 width="288"
                 height="288"
+                sizes="(max-width: 639px) 208px, (max-width: 1023px) 256px, 288px"
+                format="webp"
                 loading="eager"
                 fetchpriority="high"
+                decoding="async"
                 class="relative size-52 sm:size-64 lg:size-72 rounded-3xl object-cover shadow-2xl ring-2 ring-default/50 ring-offset-4 ring-offset-bg"
               />
             </div>
@@ -130,25 +133,30 @@ defineProps<{
       </div>
     </UContainer>
 
-    <!-- Marquee Images -->
+    <!-- Marquee Images (decorative) -->
     <Motion
       :initial="{ opacity: 0 }"
       :animate="{ opacity: 1 }"
       :transition="{ duration: 0.8, delay: 0.5 }"
+      aria-hidden="true"
     >
       <UMarquee
         pause-on-hover
         class="py-4 [--duration:40s] border-y border-default/50"
       >
-        <img
+        <NuxtImg
           v-for="(img, index) in page.hero.images"
           :key="index"
+          :src="img.src"
+          :alt="img.alt"
           width="180"
           height="180"
+          sizes="180px"
+          format="webp"
           loading="lazy"
+          decoding="async"
           class="rounded-lg aspect-square object-cover mx-1.5"
           :class="index % 2 === 0 ? '-rotate-1' : 'rotate-1'"
-          v-bind="img"
         />
       </UMarquee>
     </Motion>

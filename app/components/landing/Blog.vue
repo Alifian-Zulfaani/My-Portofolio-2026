@@ -65,11 +65,17 @@ if (!posts.value) {
           class="group block overflow-hidden rounded-xl border border-default bg-elevated/40 transition-all duration-300 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-1"
         >
           <div class="overflow-hidden aspect-video">
-            <img
+            <NuxtImg
               :src="post.image"
               :alt="post.title"
+              width="600"
+              height="338"
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px"
+              format="webp"
+              loading="lazy"
+              decoding="async"
               class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-            >
+            />
           </div>
 
           <div class="p-4">

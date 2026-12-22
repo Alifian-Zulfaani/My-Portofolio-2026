@@ -40,9 +40,10 @@ watch(() => route.path, () => {
         </NuxtLink>
 
         <!-- Desktop Navigation (center) -->
-        <nav class="hidden md:flex items-center">
+        <div class="hidden md:flex items-center">
           <UNavigationMenu
             :items="links"
+            aria-label="Main navigation"
             variant="link"
             color="neutral"
             :ui="{
@@ -50,7 +51,7 @@ watch(() => route.path, () => {
               linkLeadingIcon: 'hidden'
             }"
           />
-        </nav>
+        </div>
 
         <!-- Right side: Dark mode + Mobile toggle -->
         <div class="flex items-center gap-1">
@@ -64,6 +65,8 @@ watch(() => route.path, () => {
             variant="ghost"
             size="sm"
             aria-label="Toggle menu"
+            :aria-expanded="isMobileMenuOpen"
+            aria-controls="mobile-menu"
             @click="isMobileMenuOpen = !isMobileMenuOpen"
           />
         </div>
@@ -80,9 +83,13 @@ watch(() => route.path, () => {
       >
         <div
           v-if="isMobileMenuOpen"
+          id="mobile-menu"
           class="md:hidden border-t border-default pb-4 pt-2"
         >
-          <nav class="flex flex-col gap-1">
+          <nav
+            aria-label="Mobile navigation"
+            class="flex flex-col gap-1"
+          >
             <NuxtLink
               v-for="link in links"
               :key="link.label"

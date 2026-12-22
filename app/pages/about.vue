@@ -45,15 +45,20 @@ useSeoMeta({
             class="lg:sticky lg:top-24"
           >
             <div class="rounded-2xl border border-default bg-elevated/40 p-6 text-center">
-              <UColorModeAvatar
-                class="mx-auto size-28 rounded-2xl ring-2 ring-default ring-offset-4 ring-offset-bg"
-                :light="global.picture?.light!"
-                :dark="global.picture?.dark!"
+              <NuxtImg
+                class="mx-auto size-28 rounded-2xl object-cover ring-2 ring-default ring-offset-4 ring-offset-bg"
+                :src="global.picture?.light!"
                 :alt="global.picture?.alt!"
+                width="112"
+                height="112"
+                sizes="112px"
+                format="webp"
+                loading="eager"
+                decoding="async"
               />
-              <h1 class="mt-4 text-xl font-bold text-highlighted">
+              <p class="mt-4 text-xl font-bold text-highlighted">
                 {{ global.name }}
-              </h1>
+              </p>
               <p class="text-sm text-muted mt-1">
                 {{ global.role }}
               </p>
@@ -63,7 +68,7 @@ useSeoMeta({
                 <span class="relative flex size-2">
                   <span
                     class="absolute inline-flex size-full rounded-full opacity-75"
-                    :class="global.available ? 'bg-success animate-ping' : 'bg-error'"
+                    :class="global.available ? 'bg-success animate-ping motion-reduce:animate-none' : 'bg-error'"
                   />
                   <span
                     class="relative inline-flex size-2 scale-90 rounded-full"
@@ -99,9 +104,9 @@ useSeoMeta({
                 v-if="page.skills?.length"
                 class="mt-6 pt-6 border-t border-default"
               >
-                <h3 class="text-xs font-semibold text-muted uppercase tracking-wider mb-3">
+                <p class="text-xs font-semibold text-muted uppercase tracking-wider mb-3">
                   Skills
-                </h3>
+                </p>
                 <div class="flex flex-wrap justify-center gap-1.5">
                   <SkillBadge
                     v-for="skill in page.skills"
@@ -120,9 +125,9 @@ useSeoMeta({
               :animate="{ opacity: 1, transform: 'translateY(0)' }"
               :transition="{ duration: 0.5, delay: 0.1 }"
             >
-              <h2 class="text-3xl font-bold text-highlighted mb-2">
+              <h1 class="text-3xl font-bold text-highlighted mb-2">
                 {{ page.title }}
-              </h2>
+              </h1>
               <p class="text-muted mb-8">
                 {{ page.description }}
               </p>
@@ -148,21 +153,24 @@ useSeoMeta({
               :transition="{ duration: 0.5, delay: 0.3 }"
               class="mt-12"
             >
-              <h3 class="text-lg font-semibold text-highlighted mb-4">
+              <h2 class="text-lg font-semibold text-highlighted mb-4">
                 Gallery
-              </h3>
+              </h2>
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div
                   v-for="(image, index) in page.images"
                   :key="index"
                   class="group overflow-hidden rounded-xl border border-default"
                 >
-                  <img
+                  <NuxtImg
                     :src="image.src"
                     :alt="image.alt"
                     width="600"
                     height="450"
+                    sizes="(max-width: 639px) 100vw, 450px"
+                    format="webp"
                     loading="lazy"
+                    decoding="async"
                     class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <p class="px-3 py-2 text-xs text-muted text-center">

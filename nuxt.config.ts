@@ -46,8 +46,9 @@ export default defineNuxtConfig({
     compressPublicAssets: true
   },
 
-  // Disable sourcemaps in production to save memory during build
-  // Fixes "Missing source maps for large first-party JavaScript" warning
+  // Disable sourcemaps in production to save memory during build.
+  // Note: disabling client sourcemaps may trigger "Missing source maps" info in Lighthouse;
+  // switch client to 'hidden' only if you upload sourcemaps to an error tracker.
   sourcemap: {
     server: false,
     client: false
@@ -58,12 +59,54 @@ export default defineNuxtConfig({
   },
 
   // ============================================================
-  // ROUTE RULES — Caching for static assets
+  // ROUTE RULES — Caching for static assets & security headers
   // ============================================================
   routeRules: {
+    '/**': {
+      headers: {
+        'X-Content-Type-Options': 'nosniff',
+        'X-Frame-Options': 'DENY',
+        'Referrer-Policy': 'strict-origin-when-cross-origin'
+      }
+    },
     '/_nuxt/**': {
       headers: {
         'Cache-Control': 'public, max-age=31536000, immutable'
+      }
+    },
+    '/_fonts/**': {
+      headers: {
+        'Cache-Control': 'public, max-age=31536000, immutable'
+      }
+    },
+    '/_ipx/**': {
+      headers: {
+        'Cache-Control': 'public, max-age=31536000, immutable'
+      }
+    },
+    '/about/**': {
+      headers: {
+        'Cache-Control': 'public, max-age=604800, stale-while-revalidate=86400'
+      }
+    },
+    '/hero/**': {
+      headers: {
+        'Cache-Control': 'public, max-age=604800, stale-while-revalidate=86400'
+      }
+    },
+    '/project/**': {
+      headers: {
+        'Cache-Control': 'public, max-age=604800, stale-while-revalidate=86400'
+      }
+    },
+    '/favicon.ico': {
+      headers: {
+        'Cache-Control': 'public, max-age=604800'
+      }
+    },
+    '/favicon.png': {
+      headers: {
+        'Cache-Control': 'public, max-age=604800'
       }
     }
   },

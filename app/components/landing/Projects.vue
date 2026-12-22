@@ -12,12 +12,6 @@ defineProps<{
 const { data: projects } = await useAsyncData("landing-projects", () =>
   queryCollection("projects").order("date", "DESC").limit(3).all(),
 );
-
-const openProject = (url: string | undefined) => {
-  if (url && import.meta.client) {
-    window.open(url, '_blank');
-  }
-};
 </script>
 
 <template>
@@ -65,18 +59,20 @@ const openProject = (url: string | undefined) => {
         :transition="{ delay: 0.1 * index, duration: 0.4 }"
         :in-view-options="{ once: true }"
       >
-        <div
-          class="group relative block overflow-hidden rounded-xl border border-default bg-elevated/40 transition-all duration-300 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 cursor-pointer"
-          @click="openProject(project.url)"
+        <article
+          class="group relative block overflow-hidden rounded-xl border border-default bg-elevated/40 transition-all duration-300 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5"
         >
           <!-- Image -->
           <div class="relative overflow-hidden aspect-video">
-            <img
+            <NuxtImg
               :src="project.image"
               :alt="project.title"
               width="600"
               height="338"
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px"
+              format="webp"
               loading="lazy"
+              decoding="async"
               class="size-full object-cover transition-transform duration-500 group-hover:scale-110"
             />
             <div
@@ -98,7 +94,14 @@ const openProject = (url: string | undefined) => {
             <h3
               class="text-sm font-semibold text-highlighted group-hover:text-primary transition-colors"
             >
-              {{ project.title }}
+              <a
+                :href="project.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary focus-visible:after:rounded-xl after:absolute after:inset-0"
+              >
+                {{ project.title }}
+              </a>
             </h3>
             <p class="mt-1 text-xs text-muted line-clamp-2">
               {{ project.description }}
@@ -108,15 +111,14 @@ const openProject = (url: string | undefined) => {
                 :href="project.github"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex items-center gap-1.5 text-[10px] text-muted hover:text-highlighted transition-colors z-10"
-                @click.stop
+                class="relative z-10 flex items-center gap-1.5 text-[10px] text-muted hover:text-highlighted transition-colors"
               >
                 <UIcon name="i-simple-icons-github" class="size-3.5" />
                 <span>Source Code</span>
               </a>
             </div>
           </div>
-        </div>
+        </article>
       </Motion>
     </div>
   </div>
