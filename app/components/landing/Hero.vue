@@ -1,8 +1,7 @@
 <script setup lang="ts">
 // ============================================================
-// LANDING HERO — Split-screen layout (FIXED)
-// Teks di kiri | Foto profil di kanan (pakai NuxtImg, bukan UColorModeAvatar)
-// Spacing dikurangi, marquee dirapikan
+// LANDING HERO — Split-screen layout (LCP-optimized!)
+// No opacity:0 hiding above-the-fold text or LCP hero image
 // ============================================================
 
 import type { IndexCollectionItem } from '@nuxt/content'
@@ -20,117 +19,77 @@ defineProps<{
       <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <!-- Left: Text Content -->
         <div class="order-2 lg:order-1">
-          <Motion
-            :initial="{ opacity: 0, transform: 'translateY(20px)' }"
-            :animate="{ opacity: 1, transform: 'translateY(0)' }"
-            :transition="{ duration: 0.5 }"
-          >
-            <p class="text-sm font-medium text-primary mb-2">
-              {{ page.hero.greeting || "👋 Hello, I'm" }}
-            </p>
-          </Motion>
+          <p class="text-sm font-medium text-primary mb-2">
+            {{ page.hero.greeting || "👋 Hello, I'm" }}
+          </p>
 
-          <Motion
-            :initial="{ opacity: 0, transform: 'translateY(20px)' }"
-            :animate="{ opacity: 1, transform: 'translateY(0)' }"
-            :transition="{ duration: 0.5, delay: 0.1 }"
-          >
-            <h1 class="text-3xl font-bold tracking-tight text-highlighted sm:text-4xl lg:text-5xl leading-tight">
-              {{ global.name }}
-              <span class="block text-primary">{{ global.role }}</span>
-            </h1>
-          </Motion>
+          <h1 class="text-3xl font-bold tracking-tight text-highlighted sm:text-4xl lg:text-5xl leading-tight">
+            {{ global.name }}
+            <span class="block text-primary">{{ global.role }}</span>
+          </h1>
 
-          <Motion
-            :initial="{ opacity: 0, transform: 'translateY(20px)' }"
-            :animate="{ opacity: 1, transform: 'translateY(0)' }"
-            :transition="{ duration: 0.5, delay: 0.2 }"
-          >
-            <p class="mt-4 text-base text-muted leading-relaxed max-w-md sm:text-lg">
-              {{ page.description }}
-            </p>
-          </Motion>
+          <p class="mt-4 text-base text-muted leading-relaxed max-w-md sm:text-lg">
+            {{ page.description }}
+          </p>
 
           <!-- CTA Buttons -->
-          <Motion
-            :initial="{ opacity: 0, transform: 'translateY(20px)' }"
-            :animate="{ opacity: 1, transform: 'translateY(0)' }"
-            :transition="{ duration: 0.5, delay: 0.3 }"
+          <div
+            v-if="page.hero.links"
+            class="mt-6 flex flex-wrap items-center gap-3"
           >
-            <div
-              v-if="page.hero.links"
-              class="mt-6 flex flex-wrap items-center gap-3"
+            <UButton
+              v-for="(link, index) in page.hero.links"
+              :key="index"
+              v-bind="link"
+              size="lg"
+            />
+            <UButton
+              :color="global.available ? 'success' : 'error'"
+              variant="soft"
+              size="lg"
+              class="gap-2"
+              :to="global.available ? global.meetingLink : undefined"
+              :disabled="!global.available"
+              :label="global.available ? global.availableLabel : global.unavailableLabel"
             >
-              <UButton
-                v-for="(link, index) in page.hero.links"
-                :key="index"
-                v-bind="link"
-                size="lg"
-              />
-              <UButton
-                :color="global.available ? 'success' : 'error'"
-                variant="soft"
-                size="lg"
-                class="gap-2"
-                :to="global.available ? global.meetingLink : undefined"
-                :disabled="!global.available"
-                :label="global.available ? global.availableLabel : global.unavailableLabel"
-              >
-                <template #leading>
-                  <AvailabilityBadge :available="global.available" />
-                </template>
-              </UButton>
-            </div>
-          </Motion>
+              <template #leading>
+                <AvailabilityBadge :available="global.available" />
+              </template>
+            </UButton>
+          </div>
 
           <!-- Social Links -->
-          <Motion
-            :initial="{ opacity: 0, transform: 'translateY(20px)' }"
-            :animate="{ opacity: 1, transform: 'translateY(0)' }"
-            :transition="{ duration: 0.5, delay: 0.4 }"
-          >
-            <SocialLinks
-              size="md"
-              class="mt-5"
-            />
-          </Motion>
+          <SocialLinks
+            size="md"
+            class="mt-5"
+          />
         </div>
 
-        <!-- Right: Profile Image (using NuxtImg for reliability) -->
+        <!-- Right: Profile Image (LCP element — visible immediately on SSR) -->
         <div class="order-1 lg:order-2 flex justify-center lg:justify-end">
-          <Motion
-            :initial="{ opacity: 0, scale: 0.9 }"
-            :animate="{ opacity: 1, scale: 1 }"
-            :transition="{ duration: 0.6, delay: 0.2 }"
-          >
-            <div class="relative">
-              <!-- Gradient glow behind image -->
-              <div class="absolute -inset-2 rounded-3xl bg-gradient-to-br from-primary/30 via-primary/10 to-transparent blur-xl" />
-              <NuxtImg
-                :src="global.picture?.light"
-                :alt="global.picture?.alt"
-                width="288"
-                height="288"
-                sizes="(max-width: 639px) 208px, (max-width: 1023px) 256px, 288px"
-                format="webp"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-                class="relative size-52 sm:size-64 lg:size-72 rounded-3xl object-cover shadow-2xl ring-2 ring-default/50 ring-offset-4 ring-offset-bg"
-              />
-            </div>
-          </Motion>
+          <div class="relative">
+            <!-- Gradient glow behind image -->
+            <div class="absolute -inset-2 rounded-3xl bg-gradient-to-br from-primary/30 via-primary/10 to-transparent blur-xl" />
+            <NuxtImg
+              :src="global.picture?.light"
+              :alt="global.picture?.alt"
+              width="288"
+              height="288"
+              sizes="208px sm:256px lg:288px"
+              format="webp"
+              :quality="75"
+              loading="eager"
+              fetchpriority="high"
+              decoding="sync"
+              class="relative size-52 sm:size-64 lg:size-72 rounded-3xl object-cover shadow-2xl ring-2 ring-default/50 ring-offset-4 ring-offset-bg"
+            />
+          </div>
         </div>
       </div>
     </UContainer>
 
     <!-- Marquee Images (decorative) -->
-    <Motion
-      :initial="{ opacity: 0 }"
-      :animate="{ opacity: 1 }"
-      :transition="{ duration: 0.8, delay: 0.5 }"
-      aria-hidden="true"
-    >
+    <div aria-hidden="true">
       <UMarquee
         pause-on-hover
         class="py-4 [--duration:40s] border-y border-default/50"
@@ -144,12 +103,13 @@ defineProps<{
           height="180"
           sizes="180px"
           format="webp"
+          :quality="65"
           loading="lazy"
           decoding="async"
           class="rounded-lg aspect-square object-cover mx-1.5"
           :class="index % 2 === 0 ? '-rotate-1' : 'rotate-1'"
         />
       </UMarquee>
-    </Motion>
+    </div>
   </section>
 </template>

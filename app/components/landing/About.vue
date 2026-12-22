@@ -12,12 +12,7 @@ defineProps<{
 </script>
 
 <template>
-  <Motion
-    :initial="{ opacity: 0, transform: 'translateY(20px)' }"
-    :while-in-view="{ opacity: 1, transform: 'translateY(0)' }"
-    :transition="{ duration: 0.5 }"
-    :in-view-options="{ once: true }"
-  >
+  <RevealOnScroll>
     <div>
       <h2 class="text-xl font-bold tracking-tight text-highlighted sm:text-2xl">
         {{ page.about.title }}
@@ -26,5 +21,5 @@ defineProps<{
         {{ page.about.description }}
       </p>
     </div>
-  </Motion>
+  </RevealOnScroll>
 </template>

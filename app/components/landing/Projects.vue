@@ -25,20 +25,17 @@ const { data: projects } = await useAsyncData('landing-projects', () =>
     />
 
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      <Motion
+      <RevealOnScroll
         v-for="(project, index) in projects"
         :key="project.id || project.title"
-        :initial="{ opacity: 0, transform: 'translateY(20px)' }"
-        :while-in-view="{ opacity: 1, transform: 'translateY(0)' }"
-        :transition="{ delay: 0.1 * index, duration: 0.4 }"
-        :in-view-options="{ once: true }"
+        :delay="80 * index"
       >
         <ProjectCard
           :project="project"
           heading-tag="h3"
           variant="compact"
         />
-      </Motion>
+      </RevealOnScroll>
     </div>
   </div>
 </template>

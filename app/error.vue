@@ -36,14 +36,10 @@ const { navigation, files } = await useBlogSearch()
 
     <AppFooter />
 
-    <ClientOnly>
-      <LazyUContentSearch
-        :files="files"
-        shortcut="meta_k"
-        :navigation="navigation"
-        :links="navLinks"
-        :fuse="{ resultLimit: 42 }"
-      />
-    </ClientOnly>
+    <AppSearch
+      :files="files"
+      :navigation="navigation"
+      :links="navLinks"
+    />
   </UApp>
 </template>

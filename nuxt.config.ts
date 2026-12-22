@@ -6,8 +6,7 @@ export default defineNuxtConfig({
     '@nuxt/ui',
     '@nuxt/content',
     '@vueuse/nuxt',
-    'nuxt-og-image',
-    'motion-v/nuxt'
+    'nuxt-og-image'
   ],
 
   devtools: {
@@ -22,7 +21,7 @@ export default defineNuxtConfig({
   // IMAGE OPTIMIZATION — @nuxt/image config
   // ============================================================
   image: {
-    quality: 80,
+    quality: 75,
     format: ['webp'],
     screens: {
       xs: 320,

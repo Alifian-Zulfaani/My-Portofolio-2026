@@ -13,16 +13,11 @@ defineProps<{
 
 <template>
   <div>
-    <Motion
-      :initial="{ opacity: 0, transform: 'translateY(20px)' }"
-      :while-in-view="{ opacity: 1, transform: 'translateY(0)' }"
-      :transition="{ duration: 0.5 }"
-      :in-view-options="{ once: true }"
-    >
+    <RevealOnScroll>
       <h2 class="text-xl font-bold tracking-tight text-highlighted sm:text-2xl">
         {{ page.experience.title }}
       </h2>
-    </Motion>
+    </RevealOnScroll>
 
     <!-- Timeline -->
     <div class="mt-5 relative">
@@ -30,13 +25,11 @@ defineProps<{
       <div class="absolute left-3.5 top-0 bottom-0 w-px bg-default" />
 
       <div class="space-y-4">
-        <Motion
+        <RevealOnScroll
           v-for="(experience, index) in page.experience.items"
           :key="index"
-          :initial="{ opacity: 0, transform: 'translateX(-20px)' }"
-          :while-in-view="{ opacity: 1, transform: 'translateX(0)' }"
-          :transition="{ delay: 0.15 * index, duration: 0.4 }"
-          :in-view-options="{ once: true }"
+          :delay="100 * index"
+          direction="left"
           class="relative pl-10"
         >
           <!-- Timeline dot -->
@@ -63,7 +56,7 @@ defineProps<{
               <span class="font-semibold">{{ experience.company.name }}</span>
             </ULink>
           </div>
-        </Motion>
+        </RevealOnScroll>
       </div>
     </div>
   </div>

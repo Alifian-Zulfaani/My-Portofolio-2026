@@ -70,11 +70,12 @@ const articleLink = computed(() => requestUrl.href)
             :alt="page.title"
             width="1200"
             height="800"
-            sizes="(max-width: 896px) 100vw, 896px"
+            sizes="400px sm:640px lg:896px"
             format="webp"
+            :quality="75"
             loading="eager"
             fetchpriority="high"
-            decoding="async"
+            decoding="sync"
             class="rounded-xl w-full aspect-video max-h-[420px] object-cover object-center shadow-lg"
           />
 

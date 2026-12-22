@@ -49,15 +49,11 @@ provide("navigation", navigation);
       </UMain>
     </NuxtLayout>
 
-    <!-- Command palette search (Ctrl+K) -->
-    <ClientOnly>
-      <LazyUContentSearch
-        :files="files"
-        :navigation="navigation"
-        shortcut="meta_k"
-        :links="navLinks"
-        :fuse="{ resultLimit: 42 }"
-      />
-    </ClientOnly>
+    <!-- Command palette search (Ctrl+K, loaded on demand) -->
+    <AppSearch
+      :files="files"
+      :navigation="navigation"
+      :links="navLinks"
+    />
   </UApp>
 </template>

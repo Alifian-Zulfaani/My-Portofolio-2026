@@ -12,27 +12,19 @@ defineProps<{
 
 <template>
   <div v-if="page.testimonials?.length">
-    <Motion
-      :initial="{ opacity: 0, transform: 'translateY(20px)' }"
-      :while-in-view="{ opacity: 1, transform: 'translateY(0)' }"
-      :transition="{ duration: 0.5 }"
-      :in-view-options="{ once: true }"
-    >
+    <RevealOnScroll>
       <h2
         class="text-xl font-bold tracking-tight text-highlighted sm:text-2xl mb-6"
       >
         What People Say
       </h2>
-    </Motion>
+    </RevealOnScroll>
 
     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-      <Motion
+      <RevealOnScroll
         v-for="(testimonial, index) in page.testimonials"
         :key="index"
-        :initial="{ opacity: 0, transform: 'translateY(20px)' }"
-        :while-in-view="{ opacity: 1, transform: 'translateY(0)' }"
-        :transition="{ delay: 0.1 * index, duration: 0.4 }"
-        :in-view-options="{ once: true }"
+        :delay="80 * index"
         class="rounded-xl border border-default bg-elevated/40 p-5 transition-all duration-300 hover:border-primary/20 hover:bg-elevated/60"
         :class="{ 'lg:col-span-2': index === 0 }"
       >
@@ -61,7 +53,7 @@ defineProps<{
             </p>
           </div>
         </div>
-      </Motion>
+      </RevealOnScroll>
     </div>
   </div>
 </template>

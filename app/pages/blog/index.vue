@@ -48,20 +48,17 @@ usePageSeo(page.value)
         }"
       >
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <Motion
+          <RevealOnScroll
             v-for="(post, index) in posts"
             :key="post.path"
-            :initial="{ opacity: 0, transform: 'translateY(20px)' }"
-            :while-in-view="{ opacity: 1, transform: 'translateY(0)' }"
-            :transition="{ delay: 0.1 * index, duration: 0.4 }"
-            :in-view-options="{ once: true }"
+            :delay="80 * index"
           >
             <BlogCard
               :post="post"
               heading-tag="h2"
               variant="full"
             />
-          </Motion>
+          </RevealOnScroll>
         </div>
       </UPageSection>
     </UContainer>

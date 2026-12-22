@@ -32,13 +32,8 @@ usePageSeo(page.value)
         }"
       >
         <div class="grid grid-cols-1 gap-12 lg:grid-cols-3 items-start">
-          <!-- Left: Profile card -->
-          <Motion
-            :initial="{ opacity: 0, transform: 'translateX(-20px)' }"
-            :animate="{ opacity: 1, transform: 'translateX(0)' }"
-            :transition="{ duration: 0.5 }"
-            class="lg:sticky lg:top-24"
-          >
+          <!-- Left: Profile card (above fold — visible immediately on SSR) -->
+          <div class="lg:sticky lg:top-24">
             <div class="rounded-2xl border border-default bg-elevated/40 p-6 text-center">
               <NuxtImg
                 class="mx-auto size-28 rounded-2xl object-cover ring-2 ring-default ring-offset-4 ring-offset-bg"
@@ -104,41 +99,29 @@ usePageSeo(page.value)
                 </div>
               </div>
             </div>
-          </Motion>
+          </div>
 
           <!-- Right: Bio content -->
           <div class="lg:col-span-2">
-            <Motion
-              :initial="{ opacity: 0, transform: 'translateY(20px)' }"
-              :animate="{ opacity: 1, transform: 'translateY(0)' }"
-              :transition="{ duration: 0.5, delay: 0.1 }"
-            >
+            <div>
               <h1 class="text-3xl font-bold text-highlighted mb-2">
                 {{ page.title }}
               </h1>
               <p class="text-muted mb-8">
                 {{ page.description }}
               </p>
-            </Motion>
+            </div>
 
-            <Motion
-              :initial="{ opacity: 0, transform: 'translateY(20px)' }"
-              :animate="{ opacity: 1, transform: 'translateY(0)' }"
-              :transition="{ duration: 0.5, delay: 0.2 }"
-              class="prose prose-slate dark:prose-invert max-w-none"
-            >
+            <div class="prose prose-slate dark:prose-invert max-w-none">
               <MDC
                 :value="page.content"
                 unwrap="p"
               />
-            </Motion>
+            </div>
 
             <!-- Image Gallery -->
-            <Motion
+            <RevealOnScroll
               v-if="page.images?.length"
-              :initial="{ opacity: 0, transform: 'translateY(20px)' }"
-              :animate="{ opacity: 1, transform: 'translateY(0)' }"
-              :transition="{ duration: 0.5, delay: 0.3 }"
               class="mt-12"
             >
               <h2 class="text-lg font-semibold text-highlighted mb-4">
@@ -155,7 +138,7 @@ usePageSeo(page.value)
                     :alt="image.alt"
                     width="600"
                     height="450"
-                    sizes="(max-width: 639px) 100vw, 450px"
+                    sizes="380px sm:360px lg:420px"
                     format="webp"
                     loading="lazy"
                     decoding="async"
@@ -166,7 +149,7 @@ usePageSeo(page.value)
                   </p>
                 </div>
               </div>
-            </Motion>
+            </RevealOnScroll>
           </div>
         </div>
       </UPageSection>
