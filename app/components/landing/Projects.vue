@@ -18,8 +18,8 @@ const { data: projects } = await useAsyncData('landing-projects', () =>
 <template>
   <div>
     <SectionHeader
-      :title="page.projects.title"
-      :description="page.projects.description"
+      :title="page.projects?.title || 'Featured Projects'"
+      :description="page.projects?.description"
       action-to="/projects"
       action-label="View All"
     />

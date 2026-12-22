@@ -20,7 +20,7 @@ defineProps<{
         <!-- Left: Text Content -->
         <div class="order-2 lg:order-1">
           <p class="text-sm font-medium text-primary mb-2">
-            {{ page.hero.greeting || "👋 Hello, I'm" }}
+            {{ page.hero?.greeting || "👋 Hello, I'm" }}
           </p>
 
           <h1 class="text-3xl font-bold tracking-tight text-highlighted sm:text-4xl lg:text-5xl leading-tight">
@@ -34,7 +34,7 @@ defineProps<{
 
           <!-- CTA Buttons -->
           <div
-            v-if="page.hero.links"
+            v-if="page.hero?.links"
             class="mt-6 flex flex-wrap items-center gap-3"
           >
             <UButton
@@ -95,7 +95,7 @@ defineProps<{
         class="py-4 [--duration:40s] border-y border-default/50"
       >
         <NuxtImg
-          v-for="(img, index) in page.hero.images"
+          v-for="(img, index) in page.hero?.images"
           :key="index"
           :src="img.src"
           :alt="img.alt"

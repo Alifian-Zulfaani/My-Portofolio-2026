@@ -21,8 +21,8 @@ if (!posts.value) {
 <template>
   <div>
     <SectionHeader
-      :title="page.blog.title"
-      :description="page.blog.description"
+      :title="page.blog?.title || 'Latest Articles'"
+      :description="page.blog?.description"
       action-to="/blog"
       action-label="All Articles"
     />

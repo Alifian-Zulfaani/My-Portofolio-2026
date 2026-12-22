@@ -64,7 +64,9 @@ export default defineNuxtConfig({
   },
 
   experimental: {
-    payloadExtraction: true
+    // Enable payload extraction only in production/prerender builds so dev mode
+    // never serves a stale .nuxt/cache/nuxt/payload across content/schema edits.
+    payloadExtraction: process.env.NODE_ENV === 'production'
   },
 
   // ============================================================
