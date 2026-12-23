@@ -5,3 +5,4 @@ url: https://mind-log-ai.vercel.app/
 github: https://github.com/Alifian-Zulfaani/MindLog-AI
 tags: ["Next.js 15", "Tailwind CSS v4", "Supabase", "Drizzle ORM", "Gemini AI"]
 date: "2026"
+order: 2

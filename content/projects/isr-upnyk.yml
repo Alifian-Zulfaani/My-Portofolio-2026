@@ -5,3 +5,4 @@ url: https://ukm-isr.kemahasiswaan.upnyk.ac.id
 github: https://gitlab.com/semesta.it/isr
 tags: ["Laravel 10", "Tailwind CSS v3", "Filament PHP v3", "Livewire v3"]
 date: "2024"
+order: 8

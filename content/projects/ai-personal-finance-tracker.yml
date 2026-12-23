@@ -5,3 +5,4 @@ url: https://ai-personal-finance-tracker-orpin.vercel.app
 github: https://github.com/Alifian-Zulfaani/AI-Personal-Finance-Tracker-FE
 tags: ["Next.js 14", "TypeScript", "Express", "Prisma", "Gemini AI"]
 date: "2026"
+order: 1

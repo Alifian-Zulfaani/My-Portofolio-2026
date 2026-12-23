@@ -99,7 +99,8 @@ export default defineContentConfig({
         url: z.string().nonempty(),
         github: z.string().optional(),
         tags: z.array(z.string()),
-        date: z.string()
+        date: z.string(),
+        order: z.number().optional()
       })
     }),
 

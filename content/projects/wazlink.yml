@@ -5,3 +5,4 @@ url: https://github.com/Alifian-Zulfaani/wazlink-admin-fe
 github: https://github.com/Alifian-Zulfaani/wazlink-admin-fe
 tags: ["Vue 3", "TypeScript", "shadcn-vue", "Express 5", "Prisma"]
 date: "2026"
+order: 4

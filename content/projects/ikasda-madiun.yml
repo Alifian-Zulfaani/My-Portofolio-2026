@@ -5,3 +5,4 @@ url: https://ikasda-madiun.com/
 github: https://gitlab.com/semesta.it/ikasda
 tags: ["Laravel 10", "Tailwind CSS v3", "Filament PHP v3", "Livewire v3"]
 date: "2025"
+order: 7

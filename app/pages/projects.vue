@@ -15,9 +15,11 @@ if (!page.value) {
   })
 }
 
-const { data: projects } = await useAsyncData('projects', () => {
-  return queryCollection('projects').order('date', 'DESC').all()
+const { data: rawProjects } = await useAsyncData('projects', () => {
+  return queryCollection('projects').all()
 })
+
+const projects = computed(() => sortProjects(rawProjects.value))
 
 const { global } = useAppConfig()
 

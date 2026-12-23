@@ -10,9 +10,11 @@ defineProps<{
   page: IndexCollectionItem
 }>()
 
-const { data: projects } = await useAsyncData('landing-projects', () =>
-  queryCollection('projects').order('date', 'DESC').limit(3).all()
+const { data: allProjects } = await useAsyncData('landing-projects', () =>
+  queryCollection('projects').all()
 )
+
+const projects = computed(() => sortProjects(allProjects.value).slice(0, 3))
 </script>
 
 <template>

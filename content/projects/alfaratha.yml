@@ -5,3 +5,4 @@ url: https://alfaratha-store.vercel.app
 github: https://github.com/Alifian-Zulfaani/alfaratha-store
 tags: ["React 19", "TypeScript", "Vite", "Supabase", "Tailwind CSS"]
 date: "2026"
+order: 3
