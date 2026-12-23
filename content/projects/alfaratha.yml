@@ -1,0 +1,7 @@
+title: Alfaratha Store
+description: Aplikasi web terpadu e-catalog dan workspace operasional untuk toko kurma serta oleh-oleh Haji/Umroh. Menggabungkan katalog publik dengan POS Kasir, manajemen stok multi-varian, dashboard keuangan & analitik, CMS etalase dinamis, export Excel, serta RBAC 3 role berbasis Supabase Realtime.
+image: /project/alfaratha.webp
+url: https://alfaratha-store.vercel.app
+github: https://github.com/Alifian-Zulfaani/alfaratha-store
+tags: ["React 19", "TypeScript", "Vite", "Supabase", "Tailwind CSS"]
+date: "2026"

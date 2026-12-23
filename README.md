@@ -25,17 +25,17 @@ Website portofolio pribadi modern, interaktif, dan berkinerja tinggi yang dibang
 
 ## 🛠️ Teknologi yang Digunakan
 
-| Kategori               | Teknologi / Library                                                              | Deskripsi                                                                           |
-| :--------------------- | :------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------- |
-| **Core Framework**     | [Nuxt 4](https://nuxt.com/) & [Vue 3](https://vuejs.org/)                        | Framework SSR/SSG progresif untuk membangun aplikasi web modern.                    |
-| **Styling & UI**       | [Tailwind CSS v4](https://tailwindcss.com/) & [Nuxt UI v4](https://ui.nuxt.com/) | Kerangka CSS utilitas modern dan komponen UI berbasis Tailwind CSS.                 |
-| **Bahasa Pemrograman** | [TypeScript](https://www.typescriptlang.org/)                                    | Superset JavaScript untuk penulisan kode yang lebih aman (_type-safe_).             |
-| **Konten (CMS)**       | [@nuxt/content v3](https://content.nuxt.com/) & Zod                              | Mengelola data berbasis berkas lokal (.yml & .md) dengan validasi skema.            |
-| **Animasi**            | CSS + `IntersectionObserver` (`RevealOnScroll`)                                    | Reveal animasi ringan tanpa overhead library animasi berat & mendukung `prefers-reduced-motion`. |
-| **Utility & State**    | [@vueuse/nuxt](https://vueuse.org/)                                              | Koleksi _composition utilities_ penting untuk Vue.                                  |
-| **Iconography**        | [@iconify/json](https://iconify.design/) (Lucide & Simple Icons)                 | Penyedia ikon modern terintegrasi dengan Nuxt UI.                                   |
-| **Image Compression**  | [Sharp](https://sharp.pixelplumbing.com/)                                        | Modul pemrosesan gambar berkinerja tinggi untuk konversi dan kompresi format WebP.  |
-| **Database/Storage**   | `better-sqlite3`                                                                 | Digunakan secara internal untuk caching dan manajemen data cepat pada Nuxt Content. |
+| Kategori               | Teknologi / Library                                                              | Deskripsi                                                                                        |
+| :--------------------- | :------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------- |
+| **Core Framework**     | [Nuxt 4](https://nuxt.com/) & [Vue 3](https://vuejs.org/)                        | Framework SSR/SSG progresif untuk membangun aplikasi web modern.                                 |
+| **Styling & UI**       | [Tailwind CSS v4](https://tailwindcss.com/) & [Nuxt UI v4](https://ui.nuxt.com/) | Kerangka CSS utilitas modern dan komponen UI berbasis Tailwind CSS.                              |
+| **Bahasa Pemrograman** | [TypeScript](https://www.typescriptlang.org/)                                    | Superset JavaScript untuk penulisan kode yang lebih aman (_type-safe_).                          |
+| **Konten (CMS)**       | [@nuxt/content v3](https://content.nuxt.com/) & Zod                              | Mengelola data berbasis berkas lokal (.yml & .md) dengan validasi skema.                         |
+| **Animasi**            | CSS + `IntersectionObserver` (`RevealOnScroll`)                                  | Reveal animasi ringan tanpa overhead library animasi berat & mendukung `prefers-reduced-motion`. |
+| **Utility & State**    | [@vueuse/nuxt](https://vueuse.org/)                                              | Koleksi _composition utilities_ penting untuk Vue.                                               |
+| **Iconography**        | [@iconify/json](https://iconify.design/) (Lucide & Simple Icons)                 | Penyedia ikon modern terintegrasi dengan Nuxt UI.                                                |
+| **Image Compression**  | [Sharp](https://sharp.pixelplumbing.com/)                                        | Modul pemrosesan gambar berkinerja tinggi untuk konversi dan kompresi format WebP.               |
+| **Database/Storage**   | `better-sqlite3`                                                                 | Digunakan secara internal untuk caching dan manajemen data cepat pada Nuxt Content.              |
 
 ---
 
@@ -78,10 +78,14 @@ my-portofolio-2026/
 │   ├── blog/               # Berkas tulisan/artikel blog (.md dengan frontmatter)
 │   │   └── vibe-coding-era.md # Artikel mengenai era Vibe Coding
 │   ├── projects/           # Berkas detail proyek (.yml)
+│   │   ├── ai-personal-finance-tracker.yml # Detail data proyek FinTracker (AI Finance Tracker)
+│   │   ├── alfaratha.yml   # Detail data proyek Alfaratha Store
 │   │   ├── ikasda-madiun.yml # Detail data proyek IKASDA Madiun
-│   │   ├── isr-upnyk.yml     # Detail data proyek ISR UPNYK
-│   │   ├── mindlog-ai.yml    # Detail data proyek MindLog AI
-│   │   └── zoejeton.yml      # Detail data proyek Zoejeton
+│   │   ├── isr-upnyk.yml   # Detail data proyek ISR UPNYK
+│   │   ├── mindlog-ai.yml  # Detail data proyek MindLog AI
+│   │   ├── synarch-profile.yml # Detail data proyek Synarch Profile
+│   │   ├── wazlink.yml     # Detail data proyek WazLink Admin
+│   │   └── zoejeton.yml    # Detail data proyek Zoejeton
 │   ├── about.yml           # Konten biografi dan daftar keahlian (skills)
 │   ├── blog.yml            # Konfigurasi header dan tautan halaman blog
 │   ├── index.yml           # Data lengkap halaman utama (Hero, Testimoni, FAQ)
@@ -123,25 +127,45 @@ my-portofolio-2026/
 
 Berikut adalah proyek-proyek utama yang terdaftar dalam portofolio ini:
 
-1. **MindLog AI (2026)**
-   - **Deskripsi**: Jurnal harian interaktif berbasis kecerdasan buatan (AI) untuk mencatat aktivitas harian, menganalisis mood secara otomatis menggunakan model Google Gemini, visualisasi statistik mingguan, serta autentikasi aman tanpa kata sandi dengan Supabase Magic Link.
-   - **Teknologi**: Next.js 15, Tailwind CSS v4, Supabase Auth, Drizzle ORM, Gemini AI
-   - **Tautan**: [Demo](https://mind-log-ai.vercel.app/) | [GitHub](https://github.com/Alifian-Zulfaani/MindLog-AI)
+1. **Alfaratha Store (2026)**
+   - **Deskripsi**: Aplikasi web terpadu e-catalog dan workspace operasional toko kurma & oleh-oleh Haji/Umroh (POS Kasir, stok multi-varian, dashboard keuangan, CMS dinamis, export Excel, RBAC 3 role Supabase Realtime).
+   - **Teknologi**: React 19, TypeScript, Vite, Supabase, Tailwind CSS
+   - **Tautan**: [Demo](https://alfaratha-store.vercel.app) | [GitHub](https://github.com/Alifian-Zulfaani/alfaratha-store)
 
-2. **Zoejeton (2026)**
-   - **Deskripsi**: Platform undangan pernikahan digital premium dengan estetika desain neo-brutalist editorial yang clean, berani, dan berkelas. Dilengkapi dengan live mockup interaktif, hitung mundur waktu nyata, menu RSVP, dan sistem pricing rupiah.
-   - **Teknologi**: React 19, Vite, Tailwind CSS v3, Neo-Brutalism
-   - **Tautan**: [Demo](https://zoejeton-public.vercel.app/) | [GitHub](https://github.com/Alifian-Zulfaani/zoejeton-public)
+2. **WazLink Admin (2026)**
+   - **Deskripsi**: Portal administrasi untuk manajemen pengguna dan verifikasi transaksi manual WazLink dengan server-side DataTable, verifikasi bukti transfer terautentikasi, export CSV, dan autentikasi JWT.
+   - **Teknologi**: Vue 3, TypeScript, shadcn-vue, Express 5, Prisma
+   - **Tautan**: [GitHub FE](https://github.com/Alifian-Zulfaani/wazlink-admin-fe) | [GitHub BE](https://github.com/Alifian-Zulfaani/wazlink-admin-be)
 
-3. **IKASDA Madiun (2025)**
+3. **FinTracker — AI Finance Tracker (2026)**
+   - **Deskripsi**: Aplikasi pencatat dan asisten keuangan pribadi mobile-first dengan grafik arus kas 6 bulan, CRUD transaksi, prediksi kategori Auto AI, dan chat asisten FinAI berbasis Google Gemini.
+   - **Teknologi**: Next.js 14, TypeScript, Express, Prisma, Gemini AI
+   - **Tautan**: [Demo](https://ai-personal-finance-tracker-orpin.vercel.app) | [GitHub FE](https://github.com/Alifian-Zulfaani/AI-Personal-Finance-Tracker-FE) | [GitHub BE](https://github.com/Alifian-Zulfaani/AI-Personal-Finance-Tracker-BE)
+
+4. **Synarch Profile (2026)**
+   - **Deskripsi**: Website company profile PT Synarch Sistem Teknologi yang responsif, cepat, dan ramah SEO dengan halaman beranda, produk, paket harga, kontak, dan sitemap XML.
+   - **Teknologi**: HTML5, CSS3, JavaScript, SEO
+   - **Tautan**: [Demo](https://alifian-zulfaani.github.io/Synarch-Profile) | [GitHub](https://github.com/Alifian-Zulfaani/Synarch-Profile)
+
+5. **MindLog AI (2026)**
+   - **Deskripsi**: Jurnal harian cerdas berbasis AI untuk mencatat aktivitas harian, menganalisis mood otomatis, refleksi chat multi-turn, ringkasan laporan 30 hari dengan Google Gemini, dukungan PWA, serta autentikasi Password/Username & Magic Link.
+   - **Teknologi**: Next.js 15, Tailwind CSS v4, Supabase, Drizzle ORM, Gemini AI
+   - **Tautan**: [Demo](https://mind-log-ai.vercel.app) | [GitHub](https://github.com/Alifian-Zulfaani/MindLog-AI)
+
+6. **Zoejeton (2026)**
+   - **Deskripsi**: Platform undangan pernikahan digital premium dengan estetika desain neo-brutalist editorial yang clean, berani, dan berkelas. Dilengkapi live mockup interaktif, hitung mundur waktu nyata, preview tema Mobile/Desktop, dan sistem pricing rupiah.
+   - **Teknologi**: React 19, Vite, Tailwind CSS, React Router
+   - **Tautan**: [Demo](https://zoejeton-public.vercel.app) | [GitHub](https://github.com/Alifian-Zulfaani/zoejeton-public)
+
+7. **IKASDA Madiun (2025)**
    - **Deskripsi**: Website portal resmi Ikatan Alumni SMA Negeri 2 Madiun. Menyediakan manajemen keanggotaan alumni, dokumentasi kegiatan, integrasi Google Drive, dan fitur interaktif komunitas.
    - **Teknologi**: Laravel 10, Tailwind CSS v3, Filament PHP v3, Livewire v3
-   - **Tautan**: [Demo](https://ikasda-madiun.com/) | [GitLab](https://gitlab.com/semesta.it/ikasda)
+   - **Tautan**: [Demo](https://ikasda-madiun.com) | [GitLab](https://gitlab.com/semesta.it/ikasda)
 
-4. **ISR UPNYK (2024)**
+8. **ISR UPNYK (2024)**
    - **Deskripsi**: Website resmi UKM Interdisciplinary Scientific Research (ISR) Universitas Pembangunan Nasional Veteran Yogyakarta. Menyediakan manajemen keanggotaan UKM, dokumentasi kegiatan, integrasi Google Drive, dan fitur interaktif komunitas.
    - **Teknologi**: Laravel 10, Tailwind CSS v3, Filament PHP v3, Livewire v3
-   - **Tautan**: [Demo](https://ukm-isr.kemahasiswaan.upnyk.ac.id/) | [GitLab](https://gitlab.com/semesta.it/isr)
+   - **Tautan**: [Demo](https://ukm-isr.kemahasiswaan.upnyk.ac.id) | [GitLab](https://gitlab.com/semesta.it/isr)
 
 ---
 
@@ -221,6 +245,7 @@ node scripts/optimize-images.mjs
 ```
 
 **Fungsi Skrip:**
+
 - Mengompresi tangkapan layar proyek di `public/project/` (maks 800x800, kualitas 80%).
 - Mengompresi aset gambar Marquee di `public/hero/` (maks 400x400, kualitas 75%).
 - Mengompresi foto profil & galeri di `public/about/` (maks 800x800, kualitas 80%).
@@ -237,7 +262,7 @@ Situs ini dibangun agar sangat mudah diperbarui kontennya tanpa harus menyentuh 
 - **Mengubah Halaman Utama (Hero, Pengalaman, Testimoni, FAQ)**:
   Buka file `content/index.yml` dan sesuaikan teks, urutan pengalaman kerja, testimoni, atau pertanyaan FAQ yang ingin ditampilkan.
 - **Mengubah Biografi dan Skills**:
-  Buka file `content/about.yml` untuk mengganti teks profil lengkap dan daftar keahlian (*skills*).
+  Buka file `content/about.yml` untuk mengganti teks profil lengkap dan daftar keahlian (_skills_).
 - **Menambah Proyek Baru**:
   Buat file YAML baru di dalam folder `content/projects/` (misalnya `proyek-baru.yml`) mengikuti format skema proyek yang didefinisikan di `content.config.ts`.
 - **Menulis Artikel Blog**:

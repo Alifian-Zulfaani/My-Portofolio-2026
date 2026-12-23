@@ -1,0 +1,7 @@
+title: WazLink Admin
+description: Portal administrasi untuk manajemen pengguna dan verifikasi transaksi manual WazLink. Dilengkapi server-side DataTable (search, filter, sort, pagination), verifikasi bukti transfer terautentikasi, export CSV, autentikasi JWT, serta arsitektur terpisah Frontend Vue 3 dan Backend Express 5 + Prisma.
+image: /project/wazlink.webp
+url: https://github.com/Alifian-Zulfaani/wazlink-admin-fe
+github: https://github.com/Alifian-Zulfaani/wazlink-admin-fe
+tags: ["Vue 3", "TypeScript", "shadcn-vue", "Express 5", "Prisma"]
+date: "2026"

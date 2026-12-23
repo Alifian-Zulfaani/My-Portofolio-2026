@@ -1,0 +1,7 @@
+title: FinTracker (AI Finance Tracker)
+description: Aplikasi pencatat dan asisten keuangan pribadi mobile-first (Warm Editorial Fintech). Menampilkan dashboard arus kas dengan grafik 6 bulan, CRUD transaksi dengan pencarian server-side, prediksi kategori otomatis Auto AI, serta asisten chat FinAI menggunakan Google Gemini.
+image: /project/fintracker.webp
+url: https://ai-personal-finance-tracker-orpin.vercel.app
+github: https://github.com/Alifian-Zulfaani/AI-Personal-Finance-Tracker-FE
+tags: ["Next.js 14", "TypeScript", "Express", "Prisma", "Gemini AI"]
+date: "2026"
