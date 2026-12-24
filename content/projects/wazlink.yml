@@ -1,8 +1,37 @@
 title: WazLink Admin
 description: Portal administrasi untuk manajemen pengguna dan verifikasi transaksi manual WazLink. Dilengkapi server-side DataTable (search, filter, sort, pagination), verifikasi bukti transfer terautentikasi, export CSV, autentikasi JWT, serta arsitektur terpisah Frontend Vue 3 dan Backend Express 5 + Prisma.
 image: /project/wazlink.webp
-url: https://github.com/Alifian-Zulfaani/wazlink-admin-fe
-github: https://github.com/Alifian-Zulfaani/wazlink-admin-fe
-tags: ["Vue 3", "TypeScript", "shadcn-vue", "Express 5", "Prisma"]
+repos:
+  - label: Frontend (Vue 3)
+    url: https://github.com/Alifian-Zulfaani/wazlink-admin-fe
+  - label: Backend (Express 5)
+    url: https://github.com/Alifian-Zulfaani/wazlink-admin-be
+tags: ["Vue 3", "TypeScript", "shadcn-vue", "TanStack Table", "Express 5", "Prisma", "SQLite", "Zod"]
 date: "2026"
 order: 4
+role: Full Stack Developer
+status: Development
+category: Admin Operations Console
+overview:
+  - WazLink Admin adalah portal operasional internal untuk memantau pendapatan, mengelola data pengguna, dan memverifikasi pembayaran transfer manual secara terpusat dan teraudit.
+  - Proyek dipisahkan ke dalam dua repositori bersih: Frontend SPA berbasis Vue 3 + TypeScript + shadcn-vue (Reka UI) dan REST API Backend berbasis Node.js + Express 5 + Prisma ORM.
+features:
+  - title: Dashboard Statistik Dinamis
+    description: Ringkasan KPI revenue, pertumbuhan, transaksi menunggu persetujuan, rasio approval, progress target bulanan, dan 5 transaksi terbaru.
+    icon: i-lucide-layout-dashboard
+  - title: Server-Side DataTable
+    description: Daftar transaksi dan pengguna berbasis TanStack Table v8 dengan pencarian, filter status, pengurutan, pagination, dan toggle kolom dari server.
+    icon: i-lucide-table
+  - title: Verifikasi Bukti Transfer
+    description: Modal pratinjau bukti transfer yang diakses melalui route terautentikasi (zoom/download), konfirmasi Approve, serta alasan wajib saat Reject.
+    icon: i-lucide-file-check
+  - title: Manajemen User & Export CSV
+    description: Tambah, edit, aktif/nonaktifkan, hapus user (terproteksi jika memiliki transaksi), lihat riwayat transaksi per user, dan export CSV ber-UTF-8 BOM.
+    icon: i-lucide-users
+  - title: Keamanan & Rotasi Token
+    description: Autentikasi JWT dengan `tokenVersion` yang otomatis menginvalidasi token lama saat admin mengganti password, rate limiting, helmet, dan validasi Zod.
+    icon: i-lucide-shield-check
+architecture:
+  - Frontend memakai `AdminLayout` responsif (collapsible sidebar + mobile sheet), composable sesi terpusat (`useAdminSession`), serta Axios interceptor & timeout.
+  - Backend menerapkan pola berlapis (routes → middlewares → thin controllers → services → Prisma) dan endpoint bukti transfer terproteksi (`/api/v1/uploads/:filename`).
+  - Kedua repository dilengkapi pengujian otomatis: Vitest + Vue Test Utils di Frontend dan Vitest + Supertest integration test di Backend.

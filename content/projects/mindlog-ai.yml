@@ -1,8 +1,38 @@
 title: MindLog AI
-description: Jurnal harian cerdas berbasis AI dengan analisis mood otomatis, refleksi chat multi-turn berkonteks 5 jurnal terakhir, ringkasan laporan 30 hari menggunakan Google Gemini (dengan auto-fallback), grafik tren mood timezone-aware, dukungan PWA, serta autentikasi fleksibel (Password, Username & Magic Link).
+description: Jurnal harian cerdas berbasis AI dengan analisis mood otomatis, refleksi chat multi-turn berkonteks 5 jurnal terakhir, ringkasan laporan 30 hari menggunakan Google Gemini (dengan auto-fallback), grafik tren mood timezone-aware, dukungan PWA, serta autentikasi fleksibel.
 image: /project/mindlogai.webp
-url: https://mind-log-ai.vercel.app/
+demoUrl: https://mind-log-ai.vercel.app/
 github: https://github.com/Alifian-Zulfaani/MindLog-AI
-tags: ["Next.js 15", "Tailwind CSS v4", "Supabase", "Drizzle ORM", "Gemini AI"]
+tags: ["Next.js 15", "TypeScript", "Tailwind CSS v4", "Supabase", "Drizzle ORM", "Gemini AI", "Recharts", "Zod"]
 date: "2026"
-order: 2
+order: 1
+role: Full Stack Developer
+status: Live
+category: AI Web App & PWA
+overview:
+  - MindLog AI adalah aplikasi jurnal harian berbasis kecerdasan buatan yang dirancang mobile-first dan dapat diinstal sebagai Progressive Web App (PWA) untuk membantu pengguna memahami pola emosi mereka setiap hari.
+  - Seluruh proses AI dijalankan eksklusif di sisi server melalui React Server Actions dengan mekanisme auto-fallback model Google Gemini agar API key tetap aman dan pengalaman tetap responsif meski terjadi rate limit atau lonjakan trafik.
+features:
+  - title: Mobile-First & Installable PWA
+    description: Navigasi Top/Bottom yang nyaman di layar ponsel lengkap dengan manifest, service worker, dan dukungan tema terang/gelap.
+    icon: i-lucide-smartphone
+  - title: AI Mood Analysis Otomatis
+    description: Menganalisis setiap entri jurnal menjadi skor mood (1–10), label emosi, dan saran hangat secara otomatis saat menyimpan atau mengedit.
+    icon: i-lucide-sparkles
+  - title: AI Chat Reflection
+    description: Ruang refleksi multi-turn yang dapat menyertakan 5 jurnal terbaru pengguna sebagai konteks percakapan (dengan kontrol toggle privasi).
+    icon: i-lucide-message-square-heart
+  - title: Ringkasan Laporan 30 Hari
+    description: Grafik tren mood mingguan dan bulanan berbasis timezone lokal pengguna beserta ringkasan AI on-demand dari hingga 25 entri terakhir.
+    icon: i-lucide-line-chart
+  - title: Autentikasi Fleksibel & Aman
+    description: Mendukung login Email/Username + Password, registrasi, lupa & reset password, serta opsi Magic Link via Supabase Auth.
+    icon: i-lucide-shield-check
+  - title: Keamanan Data per Pengguna
+    description: Verifikasi sesi & kepemilikan userId di seluruh Server Actions, validasi Zod, serta proteksi open-redirect pada auth callback.
+    icon: i-lucide-lock
+architecture:
+  - Arsitektur full-stack Next.js 15 (App Router) dengan Drizzle ORM & PostgreSQL Supabase serta caching `React.cache()` pada helper sesi.
+  - Pemanggilan Google Gemini melalui `runWithModelFallback` (`gemini-4-hydrogen` → `gemini-3.5-flash-lite` → `gemini-flash-latest`) dengan output JSON tervalidasi Zod.
+  - Pengelompokan data grafik Recharts dijalankan di browser agar batas hari akurat mengikuti timezone lokal pengguna (WIB/WITA/WIT).
+  - Dilengkapi unit test berbasis Node.js Test Runner untuk helper AI fallback, perhitungan mood, dan skema validasi.

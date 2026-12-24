@@ -67,9 +67,11 @@ my-portofolio-2026/
 │   │   ├── blog/           # Folder rute Blog
 │   │   │   ├── [...slug].vue # Halaman detail artikel blog dinamis
 │   │   │   └── index.vue   # Halaman daftar seluruh artikel blog
+│   │   ├── projects/       # Folder rute Projects
+│   │   │   ├── [slug].vue  # Halaman detail case-study proyek dinamis
+│   │   │   └── index.vue   # Halaman daftar seluruh proyek
 │   │   ├── about.vue       # Halaman profil lengkap ("About Me")
-│   │   ├── index.vue       # Halaman utama (Home Page)
-│   │   └── projects.vue    # Halaman showcase proyek-proyek
+│   │   └── index.vue       # Halaman utama (Home Page)
 │   ├── utils/              # Fungsi helper utilitas (clipboard, date, links, repo)
 │   ├── app.config.ts       # Konfigurasi data personal, tema warna, dan tautan sosial
 │   ├── app.vue             # Komponen root aplikasi

@@ -1,8 +1,38 @@
 title: Alfaratha Store
-description: Aplikasi web terpadu e-catalog dan workspace operasional untuk toko kurma serta oleh-oleh Haji/Umroh. Menggabungkan katalog publik dengan POS Kasir, manajemen stok multi-varian, dashboard keuangan & analitik, CMS etalase dinamis, export Excel, serta RBAC 3 role berbasis Supabase Realtime.
+description: Aplikasi web terpadu e-catalog dan workspace operasional untuk toko kurma serta oleh-oleh Haji/Umroh. Menggabungkan katalog publik dengan POS Kasir, manajemen stok multi-varian, dashboard keuangan & analitik, CMS dinamis, export Excel, serta RBAC 3 role berbasis Supabase Realtime.
 image: /project/alfaratha.webp
-url: https://alfaratha-store.vercel.app
+demoUrl: https://alfaratha-store.vercel.app/
 github: https://github.com/Alifian-Zulfaani/alfaratha-store
-tags: ["React 19", "TypeScript", "Vite", "Supabase", "Tailwind CSS"]
+tags: ["React 19", "TypeScript", "Vite", "Supabase", "Tailwind CSS", "Recharts", "ExcelJS"]
 date: "2026"
-order: 3
+order: 2
+role: Full Stack Developer
+status: Live
+category: E-Catalog, POS & Admin ERP
+overview:
+  - Alfaratha Store menyatukan etalase publik untuk pelanggan dengan sistem operasional internal (Dashboard Keuangan, POS Kasir, Manajemen Stok Multi-Varian, Riwayat Transaksi + Void, dan CMS Etalase) dalam satu aplikasi React + TypeScript yang tersinkronisasi realtime ke Supabase.
+  - Sistem menerapkan pembagian hak akses ketat ke dalam 3 peran (Supervisor, Admin Gudang, dan Kasir) dengan proteksi Row Level Security (RLS), kolom sensitif terkunci, serta transaksi database atomik via PL/pgSQL RPC.
+features:
+  - title: E-Catalog Publik & CMS Dinamis
+    description: Pencarian instan, filter kategori, pengurutan harga/rating, modal detail produk, order langsung ke WhatsApp, dan seluruh konten dikelola dari CMS.
+    icon: i-lucide-store
+  - title: POS Kasir Cepat
+    description: Draft keranjang otomatis per kasir di sessionStorage, mode harga Eceran vs Paket Jamaah (diskon -20% otomatis item eligible), shortcut F2/F9, dan cetak struk termal.
+    icon: i-lucide-shopping-cart
+  - title: Dashboard Keuangan & Margin
+    description: Filter periode berbasis WIB, KPI Omzet Bersih, Keuntungan Kotor & Margin (snapshot HPP), kerugian penyusutan stok, grafik Recharts, dan peringatan kadaluarsa.
+    icon: i-lucide-bar-chart-3
+  - title: Manajemen Stok Multi-Varian
+    description: Pengelolaan SKU multi-kemasan, riwayat mutasi stok (restock, rusak, retur, koreksi), upload foto WebP terkompresi ke Supabase Storage, serta export Excel.
+    icon: i-lucide-boxes
+  - title: Riwayat Transaksi & Void Atomik
+    description: Pencarian faktur INV-YYMMDD-XXXXX, pratinjau/cetak ulang struk, pembatalan transaksi (void khusus Supervisor) yang otomatis mengembalikan stok.
+    icon: i-lucide-receipt
+  - title: RBAC 3 Role & Realtime Sync
+    description: Pembatasan akses Supervisor, Admin Gudang, dan Kasir di level UI dan PostgreSQL RLS, terhubung WebSocket `postgres_changes`.
+    icon: i-lucide-shield
+architecture:
+  - Pengunjung publik hanya mengunduh `publicApi.ts` (~3 KB fetch read-only) tanpa memuat SDK penuh `@supabase/supabase-js` pada initial load.
+  - Operasi kritis (checkout POS, void faktur, penyesuaian stok, mutasi varian) dijalankan atomik melalui fungsi PL/pgSQL `SECURITY DEFINER` dengan penguncian baris `FOR UPDATE`.
+  - Kolom sensitif `cost_price` (HPP) dan tabel internal tertutup total dari role `anon` dan hanya bisa diubah/diekspor oleh Supervisor.
+  - Dilengkapi 7 file migrasi database Supabase, hook aksesibilitas modal (`useAccessibleModal`), serta pengujian Vitest.

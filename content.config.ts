@@ -96,11 +96,26 @@ export default defineContentConfig({
         title: z.string().nonempty(),
         description: z.string().nonempty(),
         image: z.string().nonempty().editor({ input: 'media' }),
-        url: z.string().nonempty(),
+        url: z.string().optional(),
+        demoUrl: z.string().optional(),
         github: z.string().optional(),
+        repos: z.array(z.object({
+          label: z.string().nonempty(),
+          url: z.string().nonempty()
+        })).optional(),
         tags: z.array(z.string()),
         date: z.string(),
-        order: z.number().optional()
+        order: z.number().optional(),
+        role: z.string().optional(),
+        status: z.string().optional(),
+        category: z.string().optional(),
+        overview: z.array(z.string()).optional(),
+        features: z.array(z.object({
+          title: z.string().nonempty(),
+          description: z.string().nonempty(),
+          icon: z.string().optional()
+        })).optional(),
+        architecture: z.array(z.string()).optional()
       })
     }),
 

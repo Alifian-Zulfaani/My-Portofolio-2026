@@ -1,8 +1,37 @@
 title: FinTracker (AI Finance Tracker)
 description: Aplikasi pencatat dan asisten keuangan pribadi mobile-first (Warm Editorial Fintech). Menampilkan dashboard arus kas dengan grafik 6 bulan, CRUD transaksi dengan pencarian server-side, prediksi kategori otomatis Auto AI, serta asisten chat FinAI menggunakan Google Gemini.
 image: /project/fintracker.webp
-url: https://ai-personal-finance-tracker-orpin.vercel.app
-github: https://github.com/Alifian-Zulfaani/AI-Personal-Finance-Tracker-FE
-tags: ["Next.js 14", "TypeScript", "Express", "Prisma", "Gemini AI"]
+repos:
+  - label: Frontend (Next.js)
+    url: https://github.com/Alifian-Zulfaani/AI-Personal-Finance-Tracker-FE
+  - label: Backend (Express)
+    url: https://github.com/Alifian-Zulfaani/AI-Personal-Finance-Tracker-BE
+tags: ["Next.js 14", "TypeScript", "Express", "Prisma", "PostgreSQL", "Gemini AI", "Recharts", "Zod"]
 date: "2026"
-order: 1
+order: 5
+role: Full Stack Developer
+status: Completed
+category: Mobile-First AI Fintech App
+overview:
+  - FinTracker adalah aplikasi keuangan pribadi bergaya warm editorial fintech dengan container mobile-first (`max-w-[460px]` & `100dvh` shell) agar terasa seperti aplikasi mobile native baik di ponsel maupun desktop.
+  - Sistem terdiri dari Frontend Next.js 14 (App Router) dan Backend Express.js + TypeScript + Prisma (PostgreSQL Supabase) yang terintegrasi dengan Google Gemini AI.
+features:
+  - title: Dashboard Finansial & Grafik 6 Bulan
+    description: Kartu Total Saldo dengan toggle sembunyikan nominal, ringkasan pemasukan/pengeluaran bulanan, grafik batang ganda Recharts, dan chip kategori teratas.
+    icon: i-lucide-wallet
+  - title: Manajemen Transaksi CRUD
+    description: Pencarian debounced server-side, filter cepat (Semua, Pemasukan, Pengeluaran, Kategori), pengelompokan tanggal harian, dan sheet detail/edit/hapus.
+    icon: i-lucide-list-filter
+  - title: Prediksi Kategori Auto AI
+    description: Tombol Auto AI di modal transaksi memetakan deskripsi pengeluaran/pemasukan ke kategori resmi Indonesia secara otomatis lewat Gemini AI.
+    icon: i-lucide-sparkles
+  - title: Asisten FinAI & Riwayat Chat
+    description: Ruang chat kontekstual yang membaca saldo dan 30 transaksi terbaru pengguna, lengkap dengan drawer manajemen sesi riwayat percakapan.
+    icon: i-lucide-bot
+  - title: Keamanan REST API
+    description: Autentikasi JWT, hash bcryptjs (salt 12), security headers, CORS multi-origin, validasi Zod, serta rate limiter pada endpoint auth & AI.
+    icon: i-lucide-shield-check
+architecture:
+  - Backend Express dirancang mendukung server lokal maupun Vercel Serverless Functions (`api/index.ts` & `vercel.json`).
+  - Integrasi AI memakai fallback otomatis (`gemini-4-hydrogen` → `gemini-3.5-flash-lite` → `gemini-flash-latest`) dan rendering pesan chat aman tanpa `dangerouslySetInnerHTML`.
+  - Ringkasan dashboard (`totalIncome`, `totalExpense`, `balance`, `categoryBreakdown`, dan tren 6 bulan) dihitung paralel melalui query Prisma yang efisien.

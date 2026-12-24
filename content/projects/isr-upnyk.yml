@@ -1,8 +1,34 @@
 title: ISR UPNYK
-description: Website resmi UKM Interdisciplinary Scientific Research (ISR) Universitas Pembangunan Nasional Veteran Yogyakarta. Dibangun menggunakan Laravel 10 dan Tailwind CSS v3 dengan backoffice admin menggunakan Filament PHP v3. Menyediakan manajemen keanggotaan UKM, dokumentasi kegiatan, integrasi Google Drive, dan fitur interaktif komunitas.
+description: Website resmi UKM Interdisciplinary Scientific Research (ISR) Universitas Pembangunan Nasional Veteran Yogyakarta. Dibangun menggunakan Laravel 10, Livewire v3, dan Filament PHP v3 untuk publikasi karya ilmiah, kompetisi, prestasi, rekruitmen, serta dokumentasi organisasi.
 image: /project/isr.webp
-url: https://ukm-isr.kemahasiswaan.upnyk.ac.id
+demoUrl: https://ukm-isr.kemahasiswaan.upnyk.ac.id/
 github: https://gitlab.com/semesta.it/isr
-tags: ["Laravel 10", "Tailwind CSS v3", "Filament PHP v3", "Livewire v3"]
+tags: ["Laravel 10", "PHP 8.2", "Filament PHP v3", "Livewire v3", "Tailwind CSS v3", "MySQL"]
 date: "2024"
 order: 8
+role: Full Stack Developer
+status: Live
+category: Organization Portal & CMS
+overview:
+  - Website resmi UKM Internal Studi dan Riset (ISR) UPN "Veteran" Yogyakarta sebagai pusat informasi organisasi, publikasi Pojok Ilmiah, kompetisi, prestasi mahasiswa, serta dokumentasi kegiatan.
+  - Menggunakan CMS backoffice Filament PHP v3 dengan sistem manajemen media dan hak akses multi-user agar pengurus setiap departemen dapat memperbarui konten dengan mudah.
+features:
+  - title: Pojok Ilmiah & Kategori Artikel
+    description: Ruang publikasi artikel, esai, dan konten riset mahasiswa (`/pojok-ilmiah/{category}/{post}`) lengkap dengan tag dan komentar.
+    icon: i-lucide-book-open
+  - title: Kompetisi & Prestasi
+    description: Direktori informasi lomba/kompetisi ilmiah (`/kompetisi/{category}`) dan arsip prestasi anggota UKM (`/prestasi`).
+    icon: i-lucide-trophy
+  - title: Profil Departemen & Organisasi
+    description: Halaman struktur organisasi, profil tiap departemen (`/department/{slug}`), serta informasi visi dan misi UKM.
+    icon: i-lucide-network
+  - title: Rekruitmen, Download & Merchandise
+    description: Modul pendaftaran/rekruitmen per kategori, pusat unduhan dokumen organisasi, serta katalog merchandise resmi UKM.
+    icon: i-lucide-folder-down
+  - title: Admin Panel Filament PHP v3
+    description: Pengelolaan 9 resource utama (`Achievement`, `Agenda`, `Competition`, `Department`, `Download`, `Merchandise`, `Post`, `Recruitment`, `User`).
+    icon: i-lucide-layout-dashboard
+architecture:
+  - Laravel 10 (PHP 8.2+) dengan Filament PHP v3, Spatie Media Library, Spatie Tags, dan Spatie Roles & Permissions.
+  - Terintegrasi Google Drive (Flysystem), `spatie/laravel-backup`, dan optimasi gambar otomatis untuk efisiensi penyimpanan.
+  - Siap deploy dengan konfigurasi container (`Dockerfile`, `docker-compose.yml`) dan automasi `.gitlab-ci.yml`.

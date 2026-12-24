@@ -1,8 +1,34 @@
 title: IKASDA Madiun
-description: Website portal resmi Ikatan Alumni SMA Negeri 2 Madiun. Dibangun menggunakan Laravel 10 dan Tailwind CSS v3 dengan backoffice admin menggunakan Filament PHP v3. Menyediakan manajemen keanggotaan alumni, dokumentasi kegiatan, integrasi Google Drive, dan fitur interaktif komunitas.
+description: Website portal resmi Ikatan Alumni SMA Negeri 2 Madiun. Dibangun menggunakan Laravel 10 dan Tailwind CSS v3 dengan backoffice admin Filament PHP v3 untuk manajemen keanggotaan alumni, event, berita, marketplace alumni, serta integrasi Google Drive.
 image: /project/ikasda.webp
-url: https://ikasda-madiun.com/
+demoUrl: https://ikasda-madiun.com/
 github: https://gitlab.com/semesta.it/ikasda
-tags: ["Laravel 10", "Tailwind CSS v3", "Filament PHP v3", "Livewire v3"]
+tags: ["Laravel 10", "PHP 8.2", "Filament PHP v3", "Livewire v3", "Tailwind CSS v3", "MySQL"]
 date: "2025"
 order: 7
+role: Full Stack Developer
+status: Live
+category: Organization Portal & CMS
+overview:
+  - IKASDA Madiun adalah portal digital resmi Ikatan Alumni SMA Negeri 2 Madiun yang menghubungkan alumni lintas angkatan, informasi organisasi, kegiatan, dan peluang ekonomi komunitas dalam satu ekosistem.
+  - Dilengkapi backoffice admin berbasis Filament PHP v3 dan kontrol peran (roles & permissions) agar pengurus organisasi dapat mengelola seluruh konten secara mandiri tanpa menyentuh kode.
+features:
+  - title: Direktori Data Alumni
+    description: Pengelolaan dan pencarian data alumni lintas angkatan lengkap dengan halaman profil alumni (`/alumni/{name}`).
+    icon: i-lucide-users
+  - title: Berita, Agenda & Event
+    description: Publikasi berita organisasi (`/news`), jadwal agenda, dan halaman pendaftaran/informasi event kegiatan alumni (`/event/{slug}`).
+    icon: i-lucide-calendar-days
+  - title: Market Alumni
+    description: Etalase produk dan usaha komunitas alumni (`/shop` dan detail produk) sebagai ruang berbagi peluang bisnis antar alumni.
+    icon: i-lucide-shopping-bag
+  - title: Admin Panel Filament PHP v3
+    description: Backoffice modern dengan manajemen hak akses berbasis Spatie Permission, analitik pengunjung (Google Analytics), tag, dan media library.
+    icon: i-lucide-layout-dashboard
+  - title: Google Drive & Auto Backup
+    description: Integrasi Flysystem Google Drive untuk penyimpanan file, optimasi gambar otomatis, dan backup terjadwal (`spatie/laravel-backup`).
+    icon: i-lucide-hard-drive
+architecture:
+  - Dibangun di atas Laravel 10 (PHP 8.2+), Livewire v3, Filament PHP v3, dan Tailwind CSS v3 (Flowbite & daisyUI).
+  - Pipeline deployment modern dilengkapi `Dockerfile`, `docker-compose.yml`, `supervisord.conf`, dan `.gitlab-ci.yml`.
+  - Modul model terstruktur mencakup `Alumni`, `Event`, `Agenda`, `Post`, `Product`, `Organizational`, `Category`, `Comment`, dan `PageView`.

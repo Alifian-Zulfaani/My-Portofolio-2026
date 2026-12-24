@@ -1,5 +1,5 @@
 // ============================================================
-// DYNAMIC SITEMAP.XML — Auto-includes static routes + blog posts
+// DYNAMIC SITEMAP.XML — Auto-includes static routes, projects & blog posts
 // Uses NUXT_PUBLIC_SITE_URL when set, otherwise falls back to request origin
 // ============================================================
 
@@ -26,17 +26,35 @@ const toIsoDate = (date?: string | Date) => {
   return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString().split('T')[0]
 }
 
+const getSlug = (item: { stem?: string, id?: string }) =>
+  (item.stem || item.id || '')
+    .replace(/^projects\//, '')
+    .replace(/\.(yml|yaml)$/, '')
+    .split('/')
+    .pop() || ''
+
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig(event)
   const origin = (config.public.siteUrl || getRequestURL(event).origin).replace(/\/$/, '')
 
-  const posts = await queryCollection(event, 'blog').order('date', 'DESC').all()
+  const [posts, projects] = await Promise.all([
+    queryCollection(event, 'blog').order('date', 'DESC').all(),
+    queryCollection(event, 'projects').all()
+  ])
 
   const entries: SitemapEntry[] = [
     { loc: `${origin}/`, changefreq: 'weekly', priority: '1.0' },
     { loc: `${origin}/about`, changefreq: 'monthly', priority: '0.8' },
     { loc: `${origin}/projects`, changefreq: 'monthly', priority: '0.9' },
     { loc: `${origin}/blog`, changefreq: 'weekly', priority: '0.8' },
+    ...projects
+      .map(project => getSlug(project))
+      .filter(Boolean)
+      .map((slug): SitemapEntry => ({
+        loc: `${origin}/projects/${slug}`,
+        changefreq: 'monthly',
+        priority: '0.8'
+      })),
     ...posts.map((post): SitemapEntry => ({
       loc: `${origin}${post.path}`,
       lastmod: toIsoDate(post.date),
