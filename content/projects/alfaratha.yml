@@ -5,7 +5,7 @@ demoUrl: https://alfaratha-store.vercel.app/
 github: https://github.com/Alifian-Zulfaani/alfaratha-store
 tags: ["React 19", "TypeScript", "Vite", "Supabase", "Tailwind CSS", "Recharts", "ExcelJS"]
 date: "2026"
-order: 2
+order: 3
 role: Full Stack Developer
 status: Live
 category: E-Catalog, POS & Admin ERP
