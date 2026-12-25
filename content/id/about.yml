@@ -29,12 +29,16 @@ skills:
   - Node.js
   - TailwindCSS
   - Bootstrap
+  - Shadcn/ui
+  - Vuetify
   - MySQL
   - PostgreSQL
   - Git
   - REST API
   - Postman
+  - Bruno
   - Figma
+  - Google Stitch
 images:
   - src: /about/coding.webp
     alt: Ngoding dengan Semangat
