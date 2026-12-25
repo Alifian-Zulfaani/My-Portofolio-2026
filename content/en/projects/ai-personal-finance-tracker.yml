@@ -1,0 +1,38 @@
+title: FinTracker (AI Finance Tracker)
+description: Mobile-first personal finance tracker and AI assistant (Warm Editorial Fintech). Features 6-month cash flow charts, server-side searchable transaction CRUD, Auto AI category prediction, and the FinAI chat assistant powered by Google Gemini.
+image: /project/fintracker.webp
+demoUrl: https://ai-personal-finance-tracker-orpin.vercel.app
+repos:
+  - label: Frontend (Next.js)
+    url: https://github.com/Alifian-Zulfaani/AI-Personal-Finance-Tracker-FE
+  - label: Backend (Express)
+    url: https://github.com/Alifian-Zulfaani/AI-Personal-Finance-Tracker-BE
+tags: ["Next.js 14", "TypeScript", "Express", "Prisma", "PostgreSQL", "Gemini AI", "Recharts", "Zod"]
+date: "2026"
+order: 2
+role: Full Stack Developer
+status: Live
+category: Mobile-First AI Fintech App
+overview:
+  - FinTracker is a warm editorial personal finance app built inside a mobile-first shell (max-w-[460px] & 100dvh) so it feels native on both smartphones and desktop browsers.
+  - Powered by a decoupled Next.js 14 (App Router) frontend and an Express.js + TypeScript + Prisma (Supabase PostgreSQL) REST API integrated with Google Gemini AI.
+features:
+  - title: Financial Dashboard & 6-Month Chart
+    description: Total balance card with privacy visibility toggle, monthly income/expense summary, dual-bar Recharts trend chart, and top spending category chips.
+    icon: i-lucide-wallet
+  - title: Transaction CRUD & Filtering
+    description: Debounced server-side search, quick filters (All, Income, Expense, Category), daily grouping headers, and detail/edit/delete bottom sheets.
+    icon: i-lucide-list-filter
+  - title: Auto AI Category Prediction
+    description: One-tap Auto AI button inside the transaction modal maps descriptions to standardized categories via Gemini AI.
+    icon: i-lucide-sparkles
+  - title: FinAI Assistant & Chat History
+    description: Contextual financial chat reading current balance and the 30 latest transactions, paired with a conversation history drawer.
+    icon: i-lucide-bot
+  - title: REST API Security
+    description: JWT authentication, bcryptjs password hashing (salt rounds 12), security headers, multi-origin CORS, Zod validation, and auth/AI rate limits.
+    icon: i-lucide-shield-check
+architecture:
+  - Express backend supports both local development servers and Vercel Serverless Functions (api/index.ts & vercel.json).
+  - Automatic Gemini model fallback (gemini-4-hydrogen → gemini-3.5-flash-lite → gemini-flash-latest) and safe React message rendering without dangerouslySetInnerHTML.
+  - Monthly summaries, overall balance, category breakdowns, and 6-month trends run in parallel via optimized Prisma queries.

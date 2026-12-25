@@ -14,21 +14,21 @@ overview:
   - Dilengkapi backoffice admin berbasis Filament PHP v3 dan kontrol peran (roles & permissions) agar pengurus organisasi dapat mengelola seluruh konten secara mandiri tanpa menyentuh kode.
 features:
   - title: Direktori Data Alumni
-    description: Pengelolaan dan pencarian data alumni lintas angkatan lengkap dengan halaman profil alumni (`/alumni/{name}`).
+    description: Pengelolaan dan pencarian data alumni lintas angkatan lengkap dengan halaman profil alumni (/alumni/{name}).
     icon: i-lucide-users
   - title: Berita, Agenda & Event
-    description: Publikasi berita organisasi (`/news`), jadwal agenda, dan halaman pendaftaran/informasi event kegiatan alumni (`/event/{slug}`).
+    description: Publikasi berita organisasi (/news), jadwal agenda, dan halaman pendaftaran/informasi event kegiatan alumni (/event/{slug}).
     icon: i-lucide-calendar-days
   - title: Market Alumni
-    description: Etalase produk dan usaha komunitas alumni (`/shop` dan detail produk) sebagai ruang berbagi peluang bisnis antar alumni.
+    description: Etalase produk dan usaha komunitas alumni (/shop dan detail produk) sebagai ruang berbagi peluang bisnis antar alumni.
     icon: i-lucide-shopping-bag
   - title: Admin Panel Filament PHP v3
     description: Backoffice modern dengan manajemen hak akses berbasis Spatie Permission, analitik pengunjung (Google Analytics), tag, dan media library.
     icon: i-lucide-layout-dashboard
   - title: Google Drive & Auto Backup
-    description: Integrasi Flysystem Google Drive untuk penyimpanan file, optimasi gambar otomatis, dan backup terjadwal (`spatie/laravel-backup`).
+    description: Integrasi Flysystem Google Drive untuk penyimpanan file, optimasi gambar otomatis, dan backup terjadwal (spatie/laravel-backup).
     icon: i-lucide-hard-drive
 architecture:
   - Dibangun di atas Laravel 10 (PHP 8.2+), Livewire v3, Filament PHP v3, dan Tailwind CSS v3 (Flowbite & daisyUI).
-  - Pipeline deployment modern dilengkapi `Dockerfile`, `docker-compose.yml`, `supervisord.conf`, dan `.gitlab-ci.yml`.
-  - Modul model terstruktur mencakup `Alumni`, `Event`, `Agenda`, `Post`, `Product`, `Organizational`, `Category`, `Comment`, dan `PageView`.
+  - Pipeline deployment modern dilengkapi Dockerfile, docker-compose.yml, supervisord.conf, dan .gitlab-ci.yml.
+  - Modul model terstruktur mencakup Alumni, Event, Agenda, Post, Product, Organizational, Category, Comment, dan PageView.

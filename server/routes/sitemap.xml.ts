@@ -1,6 +1,6 @@
 // ============================================================
 // DYNAMIC SITEMAP.XML — Auto-includes static routes, projects & blog posts
-// Uses NUXT_PUBLIC_SITE_URL when set, otherwise falls back to request origin
+// Uses default English collections (clean canonical routes without prefix)
 // ============================================================
 
 import { queryCollection } from '@nuxt/content/server'
@@ -26,10 +26,19 @@ const toIsoDate = (date?: string | Date) => {
   return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString().split('T')[0]
 }
 
-const getSlug = (item: { stem?: string, id?: string }) =>
+const getProjectSlug = (item: { stem?: string, id?: string }) =>
   (item.stem || item.id || '')
+    .replace(/^(en|id)\/projects\//, '')
     .replace(/^projects\//, '')
     .replace(/\.(yml|yaml)$/, '')
+    .split('/')
+    .pop() || ''
+
+const getBlogSlug = (item: { path?: string, stem?: string, id?: string }) =>
+  (item.stem || item.path || item.id || '')
+    .replace(/^\/?(en|id)\/blog\//, '')
+    .replace(/^\/?blog\//, '')
+    .replace(/\.md$/, '')
     .split('/')
     .pop() || ''
 
@@ -38,8 +47,8 @@ export default defineEventHandler(async (event) => {
   const origin = (config.public.siteUrl || getRequestURL(event).origin).replace(/\/$/, '')
 
   const [posts, projects] = await Promise.all([
-    queryCollection(event, 'blog').order('date', 'DESC').all(),
-    queryCollection(event, 'projects').all()
+    queryCollection(event, 'blog_en').order('date', 'DESC').all(),
+    queryCollection(event, 'projects_en').all()
   ])
 
   const entries: SitemapEntry[] = [
@@ -48,19 +57,22 @@ export default defineEventHandler(async (event) => {
     { loc: `${origin}/projects`, changefreq: 'monthly', priority: '0.9' },
     { loc: `${origin}/blog`, changefreq: 'weekly', priority: '0.8' },
     ...projects
-      .map(project => getSlug(project))
+      .map(project => getProjectSlug(project))
       .filter(Boolean)
       .map((slug): SitemapEntry => ({
         loc: `${origin}/projects/${slug}`,
         changefreq: 'monthly',
         priority: '0.8'
       })),
-    ...posts.map((post): SitemapEntry => ({
-      loc: `${origin}${post.path}`,
-      lastmod: toIsoDate(post.date),
-      changefreq: 'monthly',
-      priority: '0.7'
-    }))
+    ...posts
+      .map(post => ({ slug: getBlogSlug(post), lastmod: toIsoDate(post.date) }))
+      .filter(post => Boolean(post.slug))
+      .map((post): SitemapEntry => ({
+        loc: `${origin}/blog/${post.slug}`,
+        lastmod: post.lastmod,
+        changefreq: 'monthly',
+        priority: '0.7'
+      }))
   ]
 
   const xml = [

@@ -1,0 +1,38 @@
+title: Alfaratha Store
+description: Unified e-catalog and internal operations workspace for a dates and Hajj/Umrah souvenir store. Combines a public storefront with a POS cashier terminal, multi-variant inventory, financial analytics dashboard, dynamic CMS, Excel export, and 3-role RBAC powered by Supabase Realtime.
+image: /project/alfaratha.webp
+demoUrl: https://alfaratha-store.vercel.app/
+github: https://github.com/Alifian-Zulfaani/alfaratha-store
+tags: ["React 19", "TypeScript", "Vite", "Supabase", "Tailwind CSS", "Recharts", "ExcelJS"]
+date: "2026"
+order: 3
+role: Full Stack Developer
+status: Live
+category: E-Catalog, POS & Admin ERP
+overview:
+  - Alfaratha Store brings a customer-facing e-catalog together with full internal store operations (Financial Dashboard, POS Cashier, Multi-Variant Inventory, Transaction History + Void, and Storefront CMS) in a single React + TypeScript app synced in realtime with Supabase.
+  - Access control is strictly enforced across three staff roles (Supervisor, Warehouse Admin, and Cashier) using PostgreSQL Row Level Security (RLS), locked sensitive columns, and atomic PL/pgSQL RPC transactions.
+features:
+  - title: Public E-Catalog & Dynamic CMS
+    description: Instant search, category filtering, price/rating sorting, product detail modal, direct WhatsApp ordering, and fully CMS-managed storefront sections.
+    icon: i-lucide-store
+  - title: Fast POS Cashier Terminal
+    description: Per-cashier sessionStorage cart drafts, Retail vs Bulk Jamaah pricing (auto -20% on eligible units), F2/F9 shortcuts, and thermal receipt printing.
+    icon: i-lucide-shopping-cart
+  - title: Financial & Margin Analytics
+    description: WIB timezone period filters, net revenue, gross profit & margin (COGS snapshot), shrinkage loss tracking, Recharts visualizations, and expiry alerts.
+    icon: i-lucide-bar-chart-3
+  - title: Multi-Variant Inventory
+    description: Multi-pack SKU management, stock mutation logs (restock, damaged, return, correction), browser-side WebP uploads to Supabase Storage, and Excel export.
+    icon: i-lucide-boxes
+  - title: Transaction History & Atomic Void
+    description: Invoice search (INV-YYMMDD-XXXXX), receipt reprint, and Supervisor-only atomic transaction voids that automatically restore stock.
+    icon: i-lucide-receipt
+  - title: 3-Role RBAC & Realtime Sync
+    description: Role permissions enforced in both UI and PostgreSQL RLS, updated live via Supabase postgres_changes WebSockets.
+    icon: i-lucide-shield
+architecture:
+  - Public visitors only load a lightweight ~3 KB read-only publicApi.ts client without bundling the full @supabase/supabase-js SDK initially.
+  - Critical writes (POS checkout, void, stock adjustments, variant mutations) execute atomically inside SECURITY DEFINER PL/pgSQL RPCs with FOR UPDATE row locks.
+  - Sensitive cost_price columns and internal operational tables are revoked from anon and restricted to Supervisor access.
+  - Backed by 7 Supabase SQL migrations, accessible modal focus-trap hooks (useAccessibleModal), and Vitest unit tests.

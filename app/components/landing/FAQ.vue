@@ -3,10 +3,10 @@
 // LANDING FAQ — Flat accordion (tanpa UPageSection)
 // ============================================================
 
-import type { IndexCollectionItem } from '@nuxt/content'
+import type { Index_enCollectionItem, Index_idCollectionItem } from '@nuxt/content'
 
 const props = defineProps<{
-  page: IndexCollectionItem
+  page: Index_enCollectionItem | Index_idCollectionItem
 }>()
 
 // Flatten semua FAQ dari semua kategori jadi satu list

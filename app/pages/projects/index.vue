@@ -1,12 +1,18 @@
 <script setup lang="ts">
 // ============================================================
-// PROJECTS PAGE — Grid 2-column layout
-// Memakai ProjectCard + usePageSeo yang reusable
+// PROJECTS PAGE — Grid 2-column layout (locale-aware EN/ID)
 // ============================================================
 
-const { data: page } = await useAsyncData('projects-page', () => {
-  return queryCollection('pages').path('/projects').first()
-})
+const { locale } = useLocale()
+
+const { data: page } = await useAsyncData(
+  'projects-page',
+  async () => {
+    const all = await queryCollection(locale.value === 'id' ? 'pages_id' : 'pages_en').all()
+    return all.find(item => item.path?.endsWith('/projects')) || all[0] || null
+  },
+  { watch: [locale] }
+)
 if (!page.value) {
   throw createError({
     statusCode: 404,
@@ -15,15 +21,16 @@ if (!page.value) {
   })
 }
 
-const { data: rawProjects } = await useAsyncData('projects', () => {
-  return queryCollection('projects').all()
-})
+const { data: rawProjects } = await useAsyncData(
+  'projects',
+  () => queryCollection(locale.value === 'id' ? 'projects_id' : 'projects_en').all(),
+  { watch: [locale] }
+)
 
 const projects = computed(() => sortProjects(rawProjects.value))
-
 const { global } = useAppConfig()
 
-usePageSeo(page.value)
+usePageSeo(page)
 </script>
 
 <template>
@@ -67,7 +74,7 @@ usePageSeo(page.value)
         <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
           <RevealOnScroll
             v-for="(project, index) in projects"
-            :key="project.id || project.title"
+            :key="`${locale}-${getProjectSlug(project)}`"
             :delay="100 * index"
           >
             <ProjectCard

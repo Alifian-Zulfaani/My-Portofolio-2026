@@ -1,20 +1,24 @@
 <script setup lang="ts">
 // ============================================================
 // AVAILABILITY BADGE — Reusable status indicator dot + optional label
-// Respects prefers-reduced-motion via motion-reduce:animate-none
-// Used in: LandingHero, About page
+// Locale-aware EN/ID defaults & respects prefers-reduced-motion
 // ============================================================
 
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   available: boolean
   showLabel?: boolean
   availableLabel?: string
   unavailableLabel?: string
 }>(), {
-  showLabel: false,
-  availableLabel: 'Available for hire',
-  unavailableLabel: 'Not available'
+  showLabel: false
 })
+
+const { t } = useLocale()
+const label = computed(() =>
+  props.available
+    ? (props.availableLabel || t.value.availability.available)
+    : (props.unavailableLabel || t.value.availability.unavailable)
+)
 </script>
 
 <template>
@@ -34,7 +38,7 @@ withDefaults(defineProps<{
       class="text-xs font-medium"
       :class="available ? 'text-success' : 'text-error'"
     >
-      {{ available ? availableLabel : unavailableLabel }}
+      {{ label }}
     </span>
   </span>
 </template>

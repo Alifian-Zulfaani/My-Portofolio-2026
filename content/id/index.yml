@@ -1,0 +1,99 @@
+seo:
+  title: "Alifian Zulfaani - Full Stack Developer"
+  description: "Selamat datang di portofolioku! Aku Alifian Zulfaani, full stack developer yang fokus membangun aplikasi web bersih, modern, dan cepat."
+title: "Alifian Zulfaani Full Stack Developer"
+description: "Aku membangun pengalaman web modern di mana kode yang rapi bertemu desain yang enak dilihat. Fokus menciptakan aplikasi cepat dan benar-benar berguna."
+hero:
+  greeting: "👋 Halo, aku"
+  links:
+    - label: "Lihat Karyaku"
+      to: /projects
+      color: "neutral"
+  images:
+    - src: /hero/random-1.webp
+      alt: ""
+    - src: /hero/random-2.webp
+      alt: ""
+    - src: /hero/random-3.webp
+      alt: ""
+    - src: /hero/random-4.webp
+      alt: ""
+    - src: /hero/random-5.webp
+      alt: ""
+    - src: /hero/random-6.webp
+      alt: ""
+    - src: /hero/random-7.webp
+      alt: ""
+    - src: /hero/random-8.webp
+      alt: ""
+    - src: /hero/random-9.webp
+      alt: ""
+about:
+  title: "Tentang Saya"
+  description: |
+    Sebagai full stack developer yang senang membangun produk digital berkualitas, aku memadukan rasa desain dengan fondasi rekayasa perangkat lunak yang kuat.
+    Pendekatanku sederhana: buat aplikasi yang cepat, rapi, mudah dirawat, dan memberi nilai nyata dari konsep sampai rilis.
+experience:
+  title: Pengalaman Kerja
+  items:
+    - position: "Frontend Developer"
+      date: "2025 - Sekarang"
+      company:
+        name: Esoftdream Solusi Bisnis
+        logo: "i-simple-icons-e"
+        url: "https://esoftdream.net"
+        color: "#00DC82"
+    - position: "Frontend Developer"
+      date: "2025 - 2026"
+      company:
+        name: PT Synarch Sistem Teknologi
+        logo: "i-simple-icons-raycast"
+        url: "https://synarchdigital.com"
+        color: "#FF6363"
+    - position: "Full Stack Developer"
+      date: "2024 - 2026"
+      company:
+        name: Semesta IT
+        logo: "i-simple-icons-linear"
+        url: "https://semesta-it.com"
+        color: "#5E6AD2"
+projects:
+  title: "Proyek Pilihan"
+  description: "Beberapa sorotan dari proyek yang baru saja kukerjakan"
+blog:
+  title: "Artikel Terbaru"
+  description: "Catatan dan pengalaman seputar pengembangan web"
+faq:
+  title: Pertanyaan Umum
+  description: Jawaban singkat untuk pertanyaan yang sering muncul seputar latar belakang, tech stack, dan kolaborasi.
+  categories:
+    - title: Keahlian & Alur Kerja
+      questions:
+        - label: Apa tech stack utamamu?
+          content: |
+            Aku fokus di Full-Stack Web Development dengan ekosistem frontend modern seperti Vue.js, Nuxt.js, React.js, dan Next.js. Di backend, aku terbiasa menggunakan Laravel, Node.js, REST API, serta database MySQL dan PostgreSQL.
+        - label: Bagaimana pendekatanmu dalam menjaga kualitas kode?
+          content: |
+            Aku mengutamakan kode yang bersih, sederhana, dan mudah dirawat. Mulai dari memahami masalah dengan benar, memakai pola yang tepat, sampai memastikan aplikasinya ringan dan responsif untuk pengguna akhir.
+        - label: Apakah nyaman bekerja dengan tim remote?
+          content: |
+            Sangat nyaman. Aku terbiasa bekerja dengan tim terdistribusi menggunakan Git, Postman, Figma, dan platform komunikasi modern agar alur kerja tetap jelas dan efisien.
+    - title: Kolaborasi & Peluang
+      questions:
+        - label: Apakah terbuka untuk posisi full-time atau kolaborasi?
+          content: |
+            Ya! Aku terbuka untuk posisi full-time, kerja remote, maupun kolaborasi proyek yang sesuai dengan keahlianku untuk membangun produk yang bermanfaat.
+        - label: Jenis proyek apa yang paling kamu sukai?
+          content: |
+            Aku senang mengerjakan produk yang menyelesaikan masalah nyata dengan solusi sederhana dan rapi—terutama yang membutuhkan arsitektur bersih, performa cepat, dan UX yang nyaman.
+        - label: Bagaimana cara menghubungimu?
+          content: |
+            Kamu bisa langsung menghubungiku lewat tombol WhatsApp atau email yang tercantum di website ini. Aku senang ngobrol, bertukar ide, dan berdiskusi soal peluang kerja sama.
+    - title: Personal & Hobi
+      questions:
+        - label: Apa yang bikin kamu suka dunia software development?
+          content: |
+            Tantangan mengubah kebutuhan yang kompleks jadi aplikasi yang simpel, rapi, dan benar-benar terpakai. Melihat hasil kerja sendiri membantu orang lain itu selalu jadi bagian paling memuaskan.
+        - label: Apa kegiatanmu di luar ngoding?
+          content: |
+            Di luar ngoding, aku suka eksplor teknologi baru, berkontribusi di proyek open-source, main game, naik gunung, dan mengikuti perkembangan web modern.

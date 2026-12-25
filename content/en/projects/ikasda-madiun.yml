@@ -1,0 +1,34 @@
+title: IKASDA Madiun
+description: Official web portal for the SMA Negeri 2 Madiun Alumni Association. Built with Laravel 10, Tailwind CSS v3, and Filament PHP v3 backoffice for alumni directory management, events, news, alumni marketplace, and Google Drive integration.
+image: /project/ikasda.webp
+demoUrl: https://ikasda-madiun.com/
+github: https://gitlab.com/semesta.it/ikasda
+tags: ["Laravel 10", "PHP 8.2", "Filament PHP v3", "Livewire v3", "Tailwind CSS v3", "MySQL"]
+date: "2025"
+order: 7
+role: Full Stack Developer
+status: Live
+category: Organization Portal & CMS
+overview:
+  - IKASDA Madiun is the official digital portal connecting alumni across graduating cohorts with organization news, events, and community commerce inside one unified platform.
+  - Backed by a Filament PHP v3 admin panel with role-based permissions so committee members can manage every content area independently without touching code.
+features:
+  - title: Alumni Directory
+    description: Searchable alumni database across graduating years with dedicated profile pages (/alumni/{name}).
+    icon: i-lucide-users
+  - title: News, Agenda & Events
+    description: Organization announcements (/news), event schedules, and detailed event registration/info pages (/event/{slug}).
+    icon: i-lucide-calendar-days
+  - title: Alumni Marketplace
+    description: Community storefront (/shop and product details) showcasing alumni-owned products and businesses.
+    icon: i-lucide-shopping-bag
+  - title: Filament PHP v3 Admin Panel
+    description: Modern CMS backoffice featuring Spatie Roles & Permissions, Google Analytics integration, tagging, and Spatie Media Library.
+    icon: i-lucide-layout-dashboard
+  - title: Google Drive & Auto Backups
+    description: Flysystem Google Drive storage adapter, automatic image optimization, and scheduled backups via spatie/laravel-backup.
+    icon: i-lucide-hard-drive
+architecture:
+  - Built on Laravel 10 (PHP 8.2+), Livewire v3, Filament PHP v3, and Tailwind CSS v3 (Flowbite & daisyUI).
+  - Containerized deployment setup including Dockerfile, docker-compose.yml, supervisord.conf, and .gitlab-ci.yml.
+  - Structured domain models covering Alumni, Event, Agenda, Post, Product, Organizational, Category, Comment, and PageView.

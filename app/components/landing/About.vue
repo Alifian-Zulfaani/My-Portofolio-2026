@@ -4,10 +4,10 @@
 // Dipakai side-by-side dengan Experience di homepage
 // ============================================================
 
-import type { IndexCollectionItem } from '@nuxt/content'
+import type { Index_enCollectionItem, Index_idCollectionItem } from '@nuxt/content'
 
 defineProps<{
-  page: IndexCollectionItem
+  page: Index_enCollectionItem | Index_idCollectionItem
 }>()
 </script>
 

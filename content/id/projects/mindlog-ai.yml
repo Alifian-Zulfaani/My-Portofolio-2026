@@ -32,7 +32,7 @@ features:
     description: Verifikasi sesi & kepemilikan userId di seluruh Server Actions, validasi Zod, serta proteksi open-redirect pada auth callback.
     icon: i-lucide-lock
 architecture:
-  - Arsitektur full-stack Next.js 15 (App Router) dengan Drizzle ORM & PostgreSQL Supabase serta caching `React.cache()` pada helper sesi.
-  - Pemanggilan Google Gemini melalui `runWithModelFallback` (`gemini-4-hydrogen` → `gemini-3.5-flash-lite` → `gemini-flash-latest`) dengan output JSON tervalidasi Zod.
+  - Arsitektur full-stack Next.js 15 (App Router) dengan Drizzle ORM & PostgreSQL Supabase serta caching React.cache() pada helper sesi.
+  - Pemanggilan Google Gemini melalui runWithModelFallback (gemini-4-hydrogen → gemini-3.5-flash-lite → gemini-flash-latest) dengan output JSON tervalidasi Zod.
   - Pengelompokan data grafik Recharts dijalankan di browser agar batas hari akurat mengikuti timezone lokal pengguna (WIB/WITA/WIT).
   - Dilengkapi unit test berbasis Node.js Test Runner untuk helper AI fallback, perhitungan mood, dan skema validasi.

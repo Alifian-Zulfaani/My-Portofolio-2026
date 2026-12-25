@@ -1,0 +1,42 @@
+title: Tentang Saya
+description: Kenali lebih jauh perjalananku sebagai Full-Stack Developer, filosofi ngoding, dan hal-hal yang kusukai di luar layar.
+content: |
+  Halo, aku **Alifian Zulfaani**, seorang Full-Stack Developer yang senang membangun aplikasi web bersih, modern, dan kencang. Fokus utamaku ada pada Vue.js, Nuxt.js, React.js, Next.js, Laravel, dan Node.js.
+
+  Perjalananku dimulai dari rasa penasaran tentang bagaimana sebuah halaman web bekerja di balik layar. Seiring waktu, aku mendalami seluruh lapisan pengembangan—mulai dari merancang antarmuka yang nyaman hingga membangun backend, API, dan skema database yang solid.
+
+  ## Filosofi Pengembangan
+
+  Buatku, kuncinya adalah **sederhana** dan **pragmatis**. Perangkat lunak yang bagus selalu dimulai dari memahami masalahnya dengan jernih sebelum menulis satu baris kode pun. Aku lebih memilih kode yang gampang dibaca, arsitektur yang masuk akal, dan solusi yang tahan lama.
+
+  Aku selalu berusaha membuat aplikasi yang terasa ringan dan responsif, di mana performa dan pengalaman pengguna berjalan beriringan.
+
+  ## Yang Membuatku Bersemangat
+
+  Dunia web selalu berkembang—selalu ada pola baru, pendekatan lebih rapi, atau masalah menarik yang bisa dipecahkan. Kepuasan terbesarnya tetap sama: merilis produk yang benar-benar bekerja dengan baik.
+
+  ## Di Luar Kode
+
+  Saat tidak sedang ngoding, aku biasanya eksplor teknologi baru, ngulik proyek open-source, main game, atau sesekali naik gunung untuk melepas penat.
+
+  Terima kasih sudah mampir! Silakan lihat [daftar proyekku](/projects) atau [hubungi lewat email](mailto:alifianzulfaani27@gmail.com) kalau ingin berkolaborasi.
+skills:
+  - Vue.js
+  - Nuxt.js
+  - React.js
+  - Next.js
+  - Laravel
+  - Node.js
+  - TailwindCSS
+  - Bootstrap
+  - MySQL
+  - PostgreSQL
+  - Git
+  - REST API
+  - Postman
+  - Figma
+images:
+  - src: /about/coding.webp
+    alt: Ngoding dengan Semangat
+  - src: /about/hiking.webp
+    alt: Suka Naik Gunung

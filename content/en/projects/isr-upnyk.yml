@@ -1,0 +1,34 @@
+title: ISR UPNYK
+description: Official website for UKM Interdisciplinary Scientific Research (ISR) at UPN "Veteran" Yogyakarta. Built with Laravel 10, Livewire v3, and Filament PHP v3 for scientific publications, competitions, achievements, recruitment, and organization archives.
+image: /project/isr.webp
+demoUrl: https://ukm-isr.kemahasiswaan.upnyk.ac.id/
+github: https://gitlab.com/semesta.it/isr
+tags: ["Laravel 10", "PHP 8.2", "Filament PHP v3", "Livewire v3", "Tailwind CSS v3", "MySQL"]
+date: "2024"
+order: 8
+role: Full Stack Developer
+status: Live
+category: Organization Portal & CMS
+overview:
+  - Official profile and information portal for UKM Internal Studi dan Riset (ISR) at UPN "Veteran" Yogyakarta, centralizing Pojok Ilmiah publications, competition listings, member achievements, and activity archives.
+  - Powered by a Filament PHP v3 CMS with multi-user permissions and media management so each department can keep its section up to date effortlessly.
+features:
+  - title: Pojok Ilmiah & Articles
+    description: Categorized research articles, essays, and student publications (/pojok-ilmiah/{category}/{post}) complete with tags and comments.
+    icon: i-lucide-book-open
+  - title: Competitions & Achievements
+    description: Scientific competition directory (/kompetisi/{category}) and a searchable archive of student achievements (/prestasi).
+    icon: i-lucide-trophy
+  - title: Department Profiles
+    description: Organizational structure overview, dedicated department pages (/department/{slug}), and mission details.
+    icon: i-lucide-network
+  - title: Recruitment, Downloads & Merch
+    description: Categorized recruitment portal, document download center, and official organization merchandise catalog.
+    icon: i-lucide-folder-down
+  - title: Filament PHP v3 Admin Panel
+    description: Manages 9 core resources (Achievement, Agenda, Competition, Department, Download, Merchandise, Post, Recruitment, User).
+    icon: i-lucide-layout-dashboard
+architecture:
+  - Laravel 10 (PHP 8.2+) with Filament PHP v3, Spatie Media Library, Spatie Tags, and Spatie Roles & Permissions.
+  - Integrated with Google Drive (Flysystem), spatie/laravel-backup, and automatic image optimization.
+  - Deployment-ready setup with Dockerfile, docker-compose.yml, and .gitlab-ci.yml.

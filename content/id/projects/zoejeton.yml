@@ -17,15 +17,15 @@ features:
     description: Simulasi undangan digital pada frame smartphone langsung di hero dengan hitung mundur (countdown) waktu nyata, RSVP, dan indikator audio.
     icon: i-lucide-smartphone
   - title: Live Demo Device Switcher
-    description: Halaman preview `/demo/:id` untuk mencoba tema (Sage Ethereal, Terracotta Bold, Champagne Royal) dalam mode tampilan Mobile dan Desktop.
+    description: Halaman preview /demo/:id untuk mencoba tema (Sage Ethereal, Terracotta Bold, Champagne Royal) dalam mode tampilan Mobile dan Desktop.
     icon: i-lucide-monitor-smartphone
   - title: Template Viewer & Registry
-    description: Setiap tema undangan dipisah ke `src/templates/` dan dimuat secara lazy melalui registry terpusat sehingga penambahan tema baru sangat mudah.
+    description: Setiap tema undangan dipisah ke src/templates/ dan dimuat secara lazy melalui registry terpusat sehingga penambahan tema baru sangat mudah.
     icon: i-lucide-layout-template
   - title: Pricing Rupiah & FAQ Halus
-    description: Paket harga transparan untuk pasar Indonesia (Standard, Premium, Eksklusif) dan accordion FAQ mulus berbasis transisi CSS `grid-rows`.
+    description: Paket harga transparan untuk pasar Indonesia (Standard, Premium, Eksklusif) dan accordion FAQ mulus berbasis transisi CSS grid-rows.
     icon: i-lucide-badge-check
 architecture:
-  - Code-splitting per route dan per template undangan menggunakan `React.lazy` & `Suspense`.
-  - Custom hooks terpisah (`useScrollSpy`, `useCountdown`) serta komponen ikon SVG inline ringan tanpa bloat icon library.
-  - Mendukung `prefers-reduced-motion`, struktur heading semantik, dan kontras warna WCAG.
+  - Code-splitting per route dan per template undangan menggunakan React.lazy & Suspense.
+  - Custom hooks terpisah (useScrollSpy, useCountdown) serta komponen ikon SVG inline ringan tanpa bloat icon library.
+  - Mendukung prefers-reduced-motion, struktur heading semantik, dan kontras warna WCAG.

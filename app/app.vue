@@ -1,44 +1,48 @@
 <script setup lang="ts">
 // ============================================================
-// APP.VUE — Entry point utama
-// Setup: SEO global, color mode, navigation data, search
-// Pattern sama persis dengan source — useAsyncData + queryCollection
+// APP.VUE — Entry point utama (locale-aware EN/ID, default EN)
 // ============================================================
 
-const colorMode = useColorMode();
+const colorMode = useColorMode()
+const { t, htmlLang, initLocale } = useLocale()
+const navLinks = useNavLinks()
+
+onMounted(() => {
+  initLocale()
+})
 
 const color = computed(() =>
-  colorMode.value === "dark" ? "#0f172a" : "white",
-);
+  colorMode.value === 'dark' ? '#0f172a' : 'white'
+)
 
-useHead({
+useHead(() => ({
   meta: [
-    { charset: "utf-8" },
-    { name: "viewport", content: "width=device-width, initial-scale=1" },
-    { key: "theme-color", name: "theme-color", content: color },
+    { charset: 'utf-8' },
+    { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+    { key: 'theme-color', name: 'theme-color', content: color.value }
   ],
   link: [
-    { rel: "icon", type: "image/x-icon", href: "/favicon.ico" }
+    { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
   ],
   htmlAttrs: {
-    lang: "en",
-  },
-});
+    lang: htmlLang.value
+  }
+}))
 
 useSeoMeta({
   titleTemplate: (title) => {
-    if (!title) return "Alifian Zulfaani - Full Stack Developer";
-    return title.includes("Alifian Zulfaani")
+    if (!title) return t.value.seo.defaultTitle
+    return title.includes(t.value.seo.titleSuffix)
       ? title
-      : `${title} - Alifian Zulfaani`;
+      : `${title} - ${t.value.seo.titleSuffix}`
   },
-  ogImage: "/about/me.webp",
-  twitterCard: "summary_large_image",
-});
+  ogImage: '/about/me.webp',
+  twitterCard: 'summary_large_image'
+})
 
-const { navigation, files } = await useBlogSearch();
+const { navigation, files } = await useBlogSearch()
 
-provide("navigation", navigation);
+provide('navigation', navigation)
 </script>
 
 <template>

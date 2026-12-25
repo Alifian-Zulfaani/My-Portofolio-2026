@@ -1,0 +1,31 @@
+title: Zoejeton
+description: Premium digital wedding invitation platform crafted with a clean, bold neo-brutalist editorial aesthetic. Features an interactive live phone mockup, real-time countdown, Mobile/Desktop theme switcher (/demo/:id), IDR pricing tiers, and lightweight scroll-spy navigation.
+image: /project/zoejeton.webp
+demoUrl: https://zoejeton-public.vercel.app/
+github: https://github.com/Alifian-Zulfaani/zoejeton-public
+tags: ["React 19", "Vite", "Tailwind CSS", "React Router"]
+date: "2026"
+order: 4
+role: Frontend Developer
+status: Live
+category: Landing Page & Template Platform
+overview:
+  - Zoejeton is a digital wedding invitation platform built around a neo-brutalist editorial aesthetic—thick framed borders, high-contrast typography (Anybody, Hanken Grotesk, Space Grotesk), and a warm curated palette.
+  - Engineered with React 19 and Vite so prospective couples can interactively preview invitation themes in both Mobile and Desktop layouts before choosing a package.
+features:
+  - title: Interactive Live Mockup
+    description: Smartphone invitation simulation directly in the hero with a live countdown timer, RSVP trigger, and subtle audio indicator.
+    icon: i-lucide-smartphone
+  - title: Live Demo Device Switcher
+    description: Dedicated /demo/:id route to explore themes (Sage Ethereal, Terracotta Bold, Champagne Royal) across Mobile and Desktop viewports.
+    icon: i-lucide-monitor-smartphone
+  - title: Modular Template Registry
+    description: Each wedding theme lives in src/templates/ and lazy-loads through a centralized registry, making new themes trivial to add.
+    icon: i-lucide-layout-template
+  - title: IDR Pricing & Smooth FAQ
+    description: Transparent Rupiah pricing packages paired with CSS grid-rows FAQ accordion transitions for smooth expansion.
+    icon: i-lucide-badge-check
+architecture:
+  - Route-level and template-level code splitting via React.lazy and Suspense.
+  - Reusable custom hooks (useScrollSpy, useCountdown) and lightweight inline SVG icons without heavy icon library overhead.
+  - Built with prefers-reduced-motion support, semantic heading structure, and WCAG-conscious contrast.

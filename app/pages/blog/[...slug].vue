@@ -1,37 +1,50 @@
 <script setup lang="ts">
 // ============================================================
-// BLOG DETAIL — Dynamic route [...slug]
-// Pattern sama: queryCollection by path, surround nav, breadcrumb
-// Styling disesuaikan dengan theme baru
+// BLOG DETAIL — Dynamic route /blog/[...slug] (locale-aware EN/ID)
+// Keeps clean URLs /blog/<slug> across both EN & ID collections
 // ============================================================
 
-import type { ContentNavigationItem } from '@nuxt/content'
-import { mapContentNavigation } from '@nuxt/ui/utils/content'
-import { findPageBreadcrumb } from '@nuxt/content/utils'
-
 const route = useRoute()
-
-const { data: page } = await useAsyncData(route.path, () =>
-  queryCollection('blog').path(route.path).first()
-)
-if (!page.value) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
-
-const { data: surround } = await useAsyncData(`${route.path}-surround`, () =>
-  queryCollectionItemSurroundings('blog', route.path, {
-    fields: ['description']
-  })
-)
-
-const navigation = inject<Ref<ContentNavigationItem[]>>('navigation', ref([]))
-const blogNavigation = computed(() => navigation.value.find(item => item.path === '/blog')?.children || [])
-
-const breadcrumb = computed(() => mapContentNavigation(findPageBreadcrumb(blogNavigation?.value, page.value?.path)).map(({ icon, ...link }) => link))
-
-defineOgImage({
-  url: page.value.image || '/about/me.webp'
+const { locale, t, dateLocale } = useLocale()
+const slug = computed(() => {
+  const param = route.params.slug
+  const parts = Array.isArray(param) ? param : [param]
+  return parts.filter(Boolean).pop() || ''
 })
 
-usePageSeo(page.value)
+const { data: allPosts } = await useAsyncData(
+  `blog-detail-${slug.value}`,
+  () => queryCollection(locale.value === 'id' ? 'blog_id' : 'blog_en').order('date', 'DESC').all(),
+  { watch: [locale] }
+)
+
+const currentIndex = computed(() =>
+  (allPosts.value || []).findIndex(item => getBlogSlug(item) === slug.value)
+)
+const page = computed(() =>
+  currentIndex.value >= 0 ? allPosts.value![currentIndex.value] : null
+)
+
+if (!page.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
+}
+
+const prevPost = computed(() =>
+  currentIndex.value > 0 ? allPosts.value![currentIndex.value - 1] : null
+)
+const nextPost = computed(() =>
+  currentIndex.value >= 0 && currentIndex.value < (allPosts.value?.length || 0) - 1
+    ? allPosts.value![currentIndex.value + 1]
+    : null
+)
+
+if (import.meta.server) {
+  defineOgImage({
+    url: page.value.image || '/about/me.webp'
+  })
+}
+
+usePageSeo(page)
 
 const requestUrl = useRequestURL()
 const articleLink = computed(() => requestUrl.href)
@@ -69,20 +82,20 @@ useJsonLd('blog-posting', {
           class="text-sm flex items-center gap-1 text-muted hover:text-primary transition-colors"
         >
           <UIcon name="lucide:chevron-left" />
-          Back to Blog
+          {{ t.blog.backToBlog }}
         </ULink>
 
         <div class="flex flex-col gap-3 mt-8">
           <!-- Meta info -->
           <div class="flex text-xs text-muted items-center justify-center gap-2">
             <span v-if="page.date">
-              {{ formatDate(page.date) }}
+              {{ formatDate(page.date, dateLocale) }}
             </span>
             <span v-if="page.date && page.minRead">
               -
             </span>
             <span v-if="page.minRead">
-              {{ page.minRead }} MIN READ
+              {{ t.blog.minReadUpper(page.minRead) }}
             </span>
           </div>
 
@@ -127,6 +140,7 @@ useJsonLd('blog-posting', {
         <UPageBody class="max-w-3xl mx-auto">
           <ContentRenderer
             v-if="page.body"
+            :key="`${locale}-${slug}`"
             :value="page"
           />
 
@@ -135,12 +149,55 @@ useJsonLd('blog-posting', {
               size="sm"
               variant="link"
               color="neutral"
-              label="Copy link"
-              @click="copyToClipboard(articleLink, 'Article link copied to clipboard')"
+              :label="t.blog.copyLink"
+              @click="copyToClipboard(articleLink, t.blog.linkCopied)"
             />
           </div>
 
-          <UContentSurround :surround />
+          <!-- Prev / Next Article Navigation -->
+          <nav
+            v-if="prevPost || nextPost"
+            :aria-label="t.blog.navAria"
+            class="mt-10 pt-8 border-t border-default grid grid-cols-1 gap-4 sm:grid-cols-2"
+          >
+            <NuxtLink
+              v-if="prevPost"
+              :to="getBlogPath(prevPost)"
+              class="group rounded-xl border border-default bg-elevated/40 p-5 transition-all hover:border-primary/30 hover:bg-elevated/70"
+            >
+              <p class="flex items-center gap-1 text-xs text-muted mb-1">
+                <UIcon
+                  name="i-lucide-arrow-left"
+                  class="size-3.5 transition-transform group-hover:-translate-x-0.5"
+                />
+                <span>{{ prevPost.date ? formatDate(prevPost.date, dateLocale) : '' }}</span>
+              </p>
+              <p class="font-semibold text-highlighted group-hover:text-primary transition-colors line-clamp-2">
+                {{ prevPost.title }}
+              </p>
+            </NuxtLink>
+            <div
+              v-else
+              class="hidden sm:block"
+            />
+
+            <NuxtLink
+              v-if="nextPost"
+              :to="getBlogPath(nextPost)"
+              class="group rounded-xl border border-default bg-elevated/40 p-5 text-left sm:text-right transition-all hover:border-primary/30 hover:bg-elevated/70"
+            >
+              <p class="flex items-center sm:justify-end gap-1 text-xs text-muted mb-1">
+                <span>{{ nextPost.date ? formatDate(nextPost.date, dateLocale) : '' }}</span>
+                <UIcon
+                  name="i-lucide-arrow-right"
+                  class="size-3.5 transition-transform group-hover:translate-x-0.5"
+                />
+              </p>
+              <p class="font-semibold text-highlighted group-hover:text-primary transition-colors line-clamp-2">
+                {{ nextPost.title }}
+              </p>
+            </NuxtLink>
+          </nav>
         </UPageBody>
       </UPage>
     </UContainer>

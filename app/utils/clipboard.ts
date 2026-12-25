@@ -1,21 +1,22 @@
 // ============================================================
-// CLIPBOARD UTILITY — Copy text + toast notification
-// Auto-imported, bisa langsung panggil copyToClipboard() di mana saja
+// CLIPBOARD UTILITY — Copy text + localized toast notification
+// Auto-imported by Nuxt (app/utils/)
 // ============================================================
 
-export function copyToClipboard(toCopy: string, message: string = 'Copied to clipboard') {
+export function copyToClipboard(toCopy: string, message?: string) {
   const toast = useToast()
+  const { t } = useLocale()
 
   if (!navigator.clipboard?.writeText) {
-    toast.add({ title: 'Clipboard is not supported in this browser', color: 'error', icon: 'i-lucide-alert-circle' })
+    toast.add({ title: t.value.clipboard.unsupported, color: 'error', icon: 'i-lucide-alert-circle' })
     return
   }
 
   navigator.clipboard.writeText(toCopy)
     .then(() => {
-      toast.add({ title: message, color: 'success', icon: 'i-lucide-check-circle' })
+      toast.add({ title: message || t.value.clipboard.defaultSuccess, color: 'success', icon: 'i-lucide-check-circle' })
     })
     .catch(() => {
-      toast.add({ title: 'Failed to copy to clipboard', color: 'error', icon: 'i-lucide-alert-circle' })
+      toast.add({ title: t.value.clipboard.failed, color: 'error', icon: 'i-lucide-alert-circle' })
     })
 }

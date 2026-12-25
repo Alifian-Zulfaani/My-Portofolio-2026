@@ -4,12 +4,13 @@
 // No opacity:0 hiding above-the-fold text or LCP hero image
 // ============================================================
 
-import type { IndexCollectionItem } from '@nuxt/content'
+import type { Index_enCollectionItem, Index_idCollectionItem } from '@nuxt/content'
 
 const { global } = useAppConfig()
+const { t } = useLocale()
 
 defineProps<{
-  page: IndexCollectionItem
+  page: Index_enCollectionItem | Index_idCollectionItem
 }>()
 </script>
 
@@ -50,7 +51,7 @@ defineProps<{
               class="gap-2"
               :to="global.available ? global.meetingLink : undefined"
               :disabled="!global.available"
-              :label="global.available ? global.availableLabel : global.unavailableLabel"
+              :label="global.available ? t.availability.available : t.availability.unavailable"
             >
               <template #leading>
                 <AvailabilityBadge :available="global.available" />

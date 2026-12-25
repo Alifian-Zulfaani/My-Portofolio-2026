@@ -1,12 +1,12 @@
 <script setup lang="ts">
 // ============================================================
-// APP FOOTER — 3-column layout
-// PERBEDAAN dari source: Multi-column footer (bukan simple 2-slot)
-// Kolom 1: Branding  |  Kolom 2: Quick Links  |  Kolom 3: Social
-// Bottom bar: Credits
+// APP FOOTER — 3-column layout (locale-aware EN/ID)
 // ============================================================
 
-const { footer, global } = useAppConfig()
+const { global } = useAppConfig()
+const { t } = useLocale()
+const navLinks = useNavLinks()
+const currentYear = new Date().getFullYear()
 </script>
 
 <template>
@@ -27,22 +27,22 @@ const { footer, global } = useAppConfig()
             {{ global.name }}
           </NuxtLink>
           <p class="mt-3 text-sm text-muted leading-relaxed">
-            {{ footer.tagline }}
+            {{ t.footer.tagline }}
           </p>
         </div>
 
         <!-- Col 2: Quick Links -->
         <div>
           <h3 class="text-sm font-semibold text-highlighted mb-4">
-            Quick Links
+            {{ t.footer.quickLinks }}
           </h3>
           <nav
-            aria-label="Quick links"
+            :aria-label="t.nav.quickLinksAria"
             class="flex flex-col gap-2"
           >
             <NuxtLink
               v-for="link in navLinks"
-              :key="link.label"
+              :key="String(link.to)"
               :to="link.to"
               class="text-sm text-muted transition-colors hover:text-primary"
             >
@@ -54,7 +54,7 @@ const { footer, global } = useAppConfig()
         <!-- Col 3: Connect -->
         <div>
           <h3 class="text-sm font-semibold text-highlighted mb-4">
-            Connect
+            {{ t.footer.connect }}
           </h3>
           <SocialLinks size="sm" />
           <a
@@ -69,7 +69,7 @@ const { footer, global } = useAppConfig()
       <!-- Bottom Bar: Credits -->
       <div class="border-t border-default py-6">
         <p class="text-center text-xs text-muted">
-          {{ footer.credits }}
+          {{ t.footer.credits(currentYear) }}
         </p>
       </div>
     </UContainer>

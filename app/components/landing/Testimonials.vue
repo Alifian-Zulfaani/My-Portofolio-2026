@@ -3,11 +3,13 @@
 // LANDING TESTIMONIALS — Bento grid (tanpa UPageSection)
 // ============================================================
 
-import type { IndexCollectionItem } from "@nuxt/content";
+import type { Index_enCollectionItem, Index_idCollectionItem } from "@nuxt/content";
 
 defineProps<{
-  page: IndexCollectionItem;
+  page: Index_enCollectionItem | Index_idCollectionItem;
 }>();
+
+const { t } = useLocale();
 </script>
 
 <template>
@@ -16,7 +18,7 @@ defineProps<{
       <h2
         class="text-xl font-bold tracking-tight text-highlighted sm:text-2xl mb-6"
       >
-        What People Say
+        {{ t.sections.whatPeopleSay }}
       </h2>
     </RevealOnScroll>
 

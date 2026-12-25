@@ -8,15 +8,18 @@ defineProps({
   }
 })
 
-useHead({
+const { t, htmlLang } = useLocale()
+const navLinks = useNavLinks()
+
+useHead(() => ({
   htmlAttrs: {
-    lang: 'en'
+    lang: htmlLang.value
   }
-})
+}))
 
 useSeoMeta({
-  title: 'Page not found',
-  description: 'We are sorry but this page could not be found.'
+  title: () => t.value.error.title,
+  description: () => t.value.error.description
 })
 
 const { navigation, files } = await useBlogSearch()

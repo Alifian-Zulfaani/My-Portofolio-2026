@@ -1,17 +1,20 @@
 <script setup lang="ts">
 // ============================================================
-// LANDING PROJECTS — Grid preview (3 terbaru)
-// Memakai SectionHeader + ProjectCard yang reusable
+// LANDING PROJECTS — Grid preview (top 3 ordered, locale-aware)
 // ============================================================
 
-import type { IndexCollectionItem } from '@nuxt/content'
+import type { Index_enCollectionItem, Index_idCollectionItem } from '@nuxt/content'
 
 defineProps<{
-  page: IndexCollectionItem
+  page: Index_enCollectionItem | Index_idCollectionItem
 }>()
 
-const { data: allProjects } = await useAsyncData('landing-projects', () =>
-  queryCollection('projects').all()
+const { locale, t } = useLocale()
+
+const { data: allProjects } = await useAsyncData(
+  'landing-projects',
+  () => queryCollection(locale.value === 'id' ? 'projects_id' : 'projects_en').all(),
+  { watch: [locale], default: () => [] }
 )
 
 const projects = computed(() => sortProjects(allProjects.value).slice(0, 3))
@@ -23,13 +26,13 @@ const projects = computed(() => sortProjects(allProjects.value).slice(0, 3))
       :title="page.projects?.title || 'Featured Projects'"
       :description="page.projects?.description"
       action-to="/projects"
-      action-label="View All"
+      :action-label="t.sections.viewAll"
     />
 
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
       <RevealOnScroll
         v-for="(project, index) in projects"
-        :key="project.id || project.title"
+        :key="`${locale}-${getProjectSlug(project)}`"
         :delay="80 * index"
       >
         <ProjectCard

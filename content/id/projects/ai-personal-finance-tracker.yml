@@ -14,7 +14,7 @@ role: Full Stack Developer
 status: Live
 category: Mobile-First AI Fintech App
 overview:
-  - FinTracker adalah aplikasi keuangan pribadi bergaya warm editorial fintech dengan container mobile-first (`max-w-[460px]` & `100dvh` shell) agar terasa seperti aplikasi mobile native baik di ponsel maupun desktop.
+  - FinTracker adalah aplikasi keuangan pribadi bergaya warm editorial fintech dengan container mobile-first (max-w-[460px] & 100dvh shell) agar terasa seperti aplikasi mobile native baik di ponsel maupun desktop.
   - Sistem terdiri dari Frontend Next.js 14 (App Router) dan Backend Express.js + TypeScript + Prisma (PostgreSQL Supabase) yang terintegrasi dengan Google Gemini AI.
 features:
   - title: Dashboard Finansial & Grafik 6 Bulan
@@ -33,6 +33,6 @@ features:
     description: Autentikasi JWT, hash bcryptjs (salt 12), security headers, CORS multi-origin, validasi Zod, serta rate limiter pada endpoint auth & AI.
     icon: i-lucide-shield-check
 architecture:
-  - Backend Express dirancang mendukung server lokal maupun Vercel Serverless Functions (`api/index.ts` & `vercel.json`).
-  - Integrasi AI memakai fallback otomatis (`gemini-4-hydrogen` → `gemini-3.5-flash-lite` → `gemini-flash-latest`) dan rendering pesan chat aman tanpa `dangerouslySetInnerHTML`.
-  - Ringkasan dashboard (`totalIncome`, `totalExpense`, `balance`, `categoryBreakdown`, dan tren 6 bulan) dihitung paralel melalui query Prisma yang efisien.
+  - Backend Express dirancang mendukung server lokal maupun Vercel Serverless Functions (api/index.ts & vercel.json).
+  - Integrasi AI memakai fallback otomatis (gemini-4-hydrogen → gemini-3.5-flash-lite → gemini-flash-latest) dan rendering pesan chat aman tanpa dangerouslySetInnerHTML.
+  - Ringkasan dashboard (totalIncome, totalExpense, balance, categoryBreakdown, dan tren 6 bulan) dihitung paralel melalui query Prisma yang efisien.

@@ -1,21 +1,24 @@
 <script setup lang="ts">
 // ============================================================
-// PROJECT CARD — Reusable keyboard-accessible project card
+// PROJECT CARD — Reusable keyboard-accessible, locale-aware project card
 // Clicking the card routes internally to /projects/[slug]
 // External Demo / Repo actions sit on top via relative z-10
-// Used in: LandingProjects (compact), /projects page (full)
 // ============================================================
 
-import type { ProjectsCollectionItem } from '@nuxt/content'
+import type { Projects_enCollectionItem, Projects_idCollectionItem } from '@nuxt/content'
+
+type ProjectItem = Projects_enCollectionItem | Projects_idCollectionItem
 
 const props = withDefaults(defineProps<{
-  project: ProjectsCollectionItem
+  project: ProjectItem
   headingTag?: 'h2' | 'h3'
   variant?: 'compact' | 'full'
 }>(), {
   headingTag: 'h3',
   variant: 'compact'
 })
+
+const { t } = useLocale()
 
 const isFull = computed(() => props.variant === 'full')
 const slug = computed(() => getProjectSlug(props.project))
@@ -106,7 +109,7 @@ const visibleTags = computed(() => isFull.value ? props.project.tags?.slice(0, 5
         :class="isFull ? 'mt-5 pt-4 border-t border-default/60 text-sm' : 'mt-3 text-[11px]'"
       >
         <div class="flex items-center text-primary font-medium">
-          <span>{{ isFull ? 'Lihat Detail' : 'Detail' }}</span>
+          <span>{{ isFull ? t.projects.viewDetail : t.projects.detail }}</span>
           <UIcon
             name="i-lucide-arrow-right"
             class="ml-1 transition-transform group-hover:translate-x-1"
@@ -127,18 +130,18 @@ const visibleTags = computed(() => isFull.value ? props.project.tags?.slice(0, 5
               name="i-lucide-external-link"
               :class="isFull ? 'size-3.5' : 'size-3'"
             />
-            <span>Demo</span>
+            <span>{{ t.projects.demo }}</span>
           </a>
           <span
             v-else-if="isFull"
             class="flex items-center gap-1 text-xs text-muted/60 cursor-not-allowed"
-            title="Live demo belum tersedia"
+            :title="t.projects.demoUnavailable"
           >
             <UIcon
               name="i-lucide-lock"
               class="size-3"
             />
-            <span>No Demo</span>
+            <span>{{ t.projects.noDemo }}</span>
           </span>
 
           <a

@@ -29,10 +29,10 @@ features:
     description: Pencarian faktur INV-YYMMDD-XXXXX, pratinjau/cetak ulang struk, pembatalan transaksi (void khusus Supervisor) yang otomatis mengembalikan stok.
     icon: i-lucide-receipt
   - title: RBAC 3 Role & Realtime Sync
-    description: Pembatasan akses Supervisor, Admin Gudang, dan Kasir di level UI dan PostgreSQL RLS, terhubung WebSocket `postgres_changes`.
+    description: Pembatasan akses Supervisor, Admin Gudang, dan Kasir di level UI dan PostgreSQL RLS, terhubung WebSocket postgres_changes.
     icon: i-lucide-shield
 architecture:
-  - Pengunjung publik hanya mengunduh `publicApi.ts` (~3 KB fetch read-only) tanpa memuat SDK penuh `@supabase/supabase-js` pada initial load.
-  - Operasi kritis (checkout POS, void faktur, penyesuaian stok, mutasi varian) dijalankan atomik melalui fungsi PL/pgSQL `SECURITY DEFINER` dengan penguncian baris `FOR UPDATE`.
-  - Kolom sensitif `cost_price` (HPP) dan tabel internal tertutup total dari role `anon` dan hanya bisa diubah/diekspor oleh Supervisor.
-  - Dilengkapi 7 file migrasi database Supabase, hook aksesibilitas modal (`useAccessibleModal`), serta pengujian Vitest.
+  - Pengunjung publik hanya mengunduh publicApi.ts (~3 KB fetch read-only) tanpa memuat SDK penuh @supabase/supabase-js pada initial load.
+  - Operasi kritis (checkout POS, void faktur, penyesuaian stok, mutasi varian) dijalankan atomik melalui fungsi PL/pgSQL SECURITY DEFINER dengan penguncian baris FOR UPDATE.
+  - Kolom sensitif cost_price (HPP) dan tabel internal tertutup total dari role anon dan hanya bisa diubah/diekspor oleh Supervisor.
+  - Dilengkapi 7 file migrasi database Supabase, hook aksesibilitas modal (useAccessibleModal), serta pengujian Vitest.

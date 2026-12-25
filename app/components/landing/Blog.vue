@@ -1,21 +1,21 @@
 <script setup lang="ts">
 // ============================================================
-// LANDING BLOG — 3-column card grid preview
-// Memakai SectionHeader + BlogCard yang reusable
+// LANDING BLOG — 3-column card grid preview (locale-aware)
 // ============================================================
 
-import type { IndexCollectionItem } from '@nuxt/content'
+import type { Index_enCollectionItem, Index_idCollectionItem } from '@nuxt/content'
 
 defineProps<{
-  page: IndexCollectionItem
+  page: Index_enCollectionItem | Index_idCollectionItem
 }>()
 
-const { data: posts } = await useAsyncData('index-blogs', () =>
-  queryCollection('blog').order('date', 'DESC').limit(3).all()
+const { locale, t } = useLocale()
+
+const { data: posts } = await useAsyncData(
+  'index-blogs',
+  () => queryCollection(locale.value === 'id' ? 'blog_id' : 'blog_en').order('date', 'DESC').limit(3).all(),
+  { watch: [locale], default: () => [] }
 )
-if (!posts.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Blog posts not found', fatal: true })
-}
 </script>
 
 <template>
@@ -24,13 +24,13 @@ if (!posts.value) {
       :title="page.blog?.title || 'Latest Articles'"
       :description="page.blog?.description"
       action-to="/blog"
-      action-label="All Articles"
+      :action-label="t.sections.allArticles"
     />
 
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
       <RevealOnScroll
         v-for="(post, index) in posts"
-        :key="post.path"
+        :key="`${locale}-${getBlogSlug(post)}`"
         :delay="80 * index"
       >
         <BlogCard

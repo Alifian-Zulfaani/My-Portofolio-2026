@@ -1,14 +1,15 @@
 <script setup lang="ts">
 // ============================================================
-// ABOUT PAGE — Full-width bio + skills grid + image gallery
-// PERBEDAAN dari source: Menambahkan skills badges, layout berbeda
-// Source: horizontal hero + polaroid gallery
-// Clone: full-width bio card + skills + clean image grid
+// ABOUT PAGE — Bio + skills grid + image gallery (locale-aware EN/ID)
 // ============================================================
 
-const { data: page } = await useAsyncData('about', () => {
-  return queryCollection('about').first()
-})
+const { locale, t } = useLocale()
+
+const { data: page } = await useAsyncData(
+  'about',
+  () => queryCollection(locale.value === 'id' ? 'about_id' : 'about_en').first(),
+  { watch: [locale] }
+)
 if (!page.value) {
   throw createError({
     statusCode: 404,
@@ -19,7 +20,7 @@ if (!page.value) {
 
 const { global } = useAppConfig()
 
-usePageSeo(page.value)
+usePageSeo(page)
 </script>
 
 <template>
@@ -58,8 +59,6 @@ usePageSeo(page.value)
                 <AvailabilityBadge
                   :available="global.available"
                   show-label
-                  :available-label="global.availableLabel"
-                  :unavailable-label="global.unavailableLabel"
                 />
               </div>
 
@@ -67,13 +66,13 @@ usePageSeo(page.value)
               <div class="mt-6 flex flex-col gap-2">
                 <UButton
                   :to="`mailto:${global.email}`"
-                  label="Get in touch"
+                  :label="t.about.getInTouch"
                   icon="i-lucide-mail"
                   block
                 />
                 <UButton
                   :to="global.meetingLink"
-                  label="WhatsApp"
+                  :label="t.about.whatsapp"
                   icon="i-simple-icons-whatsapp"
                   variant="outline"
                   color="neutral"
@@ -88,7 +87,7 @@ usePageSeo(page.value)
                 class="mt-6 pt-6 border-t border-default"
               >
                 <p class="text-xs font-semibold text-muted uppercase tracking-wider mb-3">
-                  Skills
+                  {{ t.about.skills }}
                 </p>
                 <div class="flex flex-wrap justify-center gap-1.5">
                   <SkillBadge
@@ -114,6 +113,7 @@ usePageSeo(page.value)
 
             <div class="prose prose-slate dark:prose-invert max-w-none">
               <MDC
+                :key="locale"
                 :value="page.content"
                 unwrap="p"
               />
@@ -125,7 +125,7 @@ usePageSeo(page.value)
               class="mt-12"
             >
               <h2 class="text-lg font-semibold text-highlighted mb-4">
-                Gallery
+                {{ t.about.gallery }}
               </h2>
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div

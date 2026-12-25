@@ -17,11 +17,11 @@ features:
     description: Mencakup Beranda, Katalog Produk, Paket Harga, Halaman Kontak, Kebijakan Privasi, Syarat & Ketentuan, serta halaman 404 kustom.
     icon: i-lucide-building-2
   - title: Optimasi SEO & Indexing
-    description: Metadata OpenGraph, canonical URL, `robots.txt`, dan `sitemap.xml` terstruktur untuk membantu perayapan dan visibilitas di mesin pencari.
+    description: Metadata OpenGraph, canonical URL, robots.txt, dan sitemap.xml terstruktur untuk membantu perayapan dan visibilitas di mesin pencari.
     icon: i-lucide-search-check
   - title: Desain Responsif & Cepat
     description: Tata letak bersih yang beradaptasi mulus di layar ponsel, tablet, dan desktop dengan optimasi ukuran serta pengiriman gambar.
     icon: i-lucide-zap
 architecture:
   - Website statis multi-halaman di-hosting di GitHub Pages dengan nol runtime framework overhead.
-  - Seluruh struktur aset (`assets/`), stylesheet, dan script dioptimalkan untuk performa load cepat dan pemeliharaan sederhana.
+  - Seluruh struktur aset (assets/), stylesheet, dan script dioptimalkan untuk performa load cepat dan pemeliharaan sederhana.

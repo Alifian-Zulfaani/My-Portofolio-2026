@@ -1,0 +1,38 @@
+title: MindLog AI
+description: Smart AI-powered daily journal with automatic mood analysis, multi-turn reflection chat using the last 5 entries as context, 30-day AI report summaries via Google Gemini (with auto-fallback), timezone-aware mood charts, PWA support, and flexible authentication.
+image: /project/mindlogai.webp
+demoUrl: https://mind-log-ai.vercel.app/
+github: https://github.com/Alifian-Zulfaani/MindLog-AI
+tags: ["Next.js 15", "TypeScript", "Tailwind CSS v4", "Supabase", "Drizzle ORM", "Gemini AI", "Recharts", "Zod"]
+date: "2026"
+order: 1
+role: Full Stack Developer
+status: Live
+category: AI Web App & PWA
+overview:
+  - MindLog AI is a mobile-first, installable Progressive Web App (PWA) designed to help users reflect on their daily thoughts and track emotional trends effortlessly.
+  - All AI processing runs exclusively on the server through React Server Actions with automatic Google Gemini model fallbacks, keeping API keys protected and responses reliable under rate limits or peak demand.
+features:
+  - title: Mobile-First & Installable PWA
+    description: Comfortable top/bottom navigation built for phones with web manifest, service worker support, and persistent light/dark themes.
+    icon: i-lucide-smartphone
+  - title: Automated AI Mood Analysis
+    description: Analyzes every journal entry into a mood score (1–10), emotion label, and warm personalized note automatically on save or edit.
+    icon: i-lucide-sparkles
+  - title: AI Chat Reflection
+    description: Multi-turn chat space that optionally injects the user's 5 most recent journal entries as context, with a user-controlled privacy toggle.
+    icon: i-lucide-message-square-heart
+  - title: 30-Day Mood Report Summary
+    description: Timezone-aware weekly and monthly mood trend charts paired with on-demand AI summaries across up to 25 recent entries.
+    icon: i-lucide-line-chart
+  - title: Flexible & Secure Auth
+    description: Supports Email/Username + Password login, sign-up, forgot/reset password flows, and passwordless Magic Link sign-in via Supabase Auth.
+    icon: i-lucide-shield-check
+  - title: Per-User Data Isolation
+    description: Session and userId ownership checks on every Server Action, Zod validation, and open-redirect protection on auth callbacks.
+    icon: i-lucide-lock
+architecture:
+  - Full-stack Next.js 15 (App Router) with Drizzle ORM, Supabase PostgreSQL, and React.cache() session helpers.
+  - Gemini integration powered by runWithModelFallback (gemini-4-hydrogen → gemini-3.5-flash-lite → gemini-flash-latest) with Zod-validated JSON output.
+  - Recharts daily buckets are computed client-side so date boundaries always match the user's local timezone.
+  - Includes unit tests using the built-in Node.js Test Runner for AI fallback logic, mood helpers, and validation schemas.

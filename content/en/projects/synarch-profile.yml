@@ -1,0 +1,27 @@
+title: Synarch Profile
+description: Company profile website for PT Synarch Sistem Teknologi (software house & IT consultancy). Built to be responsive, lightweight, and SEO-friendly with home, products, pricing, contact, privacy policy, terms of service, and an optimized XML sitemap.
+image: /project/synarch.webp
+demoUrl: https://alifian-zulfaani.github.io/Synarch-Profile/
+github: https://github.com/Alifian-Zulfaani/Synarch-Profile
+tags: ["HTML5", "CSS3", "JavaScript", "SEO"]
+date: "2026"
+order: 6
+role: Frontend Developer
+status: Live
+category: Company Profile Website
+overview:
+  - Official company profile website for PT Synarch Sistem Teknologi, an IT consultancy and software house specializing in web apps, mobile apps, and business digital transformation.
+  - Built deliberately without heavy frameworks using semantic HTML5, modern CSS3, and vanilla JavaScript for instant page loads and strong search visibility.
+features:
+  - title: Complete Company Pages
+    description: Covers Home, Product Catalog, Pricing Tiers, Contact, Privacy Policy, Terms of Service, and a custom 404 page.
+    icon: i-lucide-building-2
+  - title: SEO & Indexing Ready
+    description: Configured with OpenGraph metadata, canonical URLs, robots.txt, and a structured sitemap.xml for clean search engine crawling.
+    icon: i-lucide-search-check
+  - title: Fast & Fully Responsive
+    description: Fluid layouts across mobile, tablet, and desktop with optimized asset sizing and image delivery.
+    icon: i-lucide-zap
+architecture:
+  - Static multi-page site hosted on GitHub Pages with zero JavaScript framework runtime overhead.
+  - Clean asset organization (assets/), stylesheets, and minimal scripts for effortless long-term maintenance.

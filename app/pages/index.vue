@@ -1,37 +1,39 @@
 <script setup lang="ts">
 // ============================================================
-// HOME PAGE — Compose semua landing sections
-// FIXED: Sections lebih compact, About+Experience side-by-side,
-// visual dividers antar sections
+// HOME PAGE — Compose semua landing sections (locale-aware EN/ID)
 // ============================================================
 
-const { data: page } = await useAsyncData("index", () => {
-  return queryCollection("index").first();
-});
+const { locale } = useLocale()
+
+const { data: page } = await useAsyncData(
+  'index',
+  () => queryCollection(locale.value === 'id' ? 'index_id' : 'index_en').first(),
+  { watch: [locale] }
+)
 if (!page.value) {
   throw createError({
     statusCode: 404,
-    statusMessage: "Page not found",
-    fatal: true,
-  });
+    statusMessage: 'Page not found',
+    fatal: true
+  })
 }
 
-const { global, footer } = useAppConfig();
-const config = useRuntimeConfig();
-const siteUrl = (config.public.siteUrl || "").replace(/\/$/, "");
+const { global, footer } = useAppConfig()
+const config = useRuntimeConfig()
+const siteUrl = (config.public.siteUrl || '').replace(/\/$/, '')
 
-usePageSeo(page.value);
+usePageSeo(page)
 
-useJsonLd("person", {
-  "@context": "https://schema.org",
-  "@type": "Person",
+useJsonLd('person', {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
   name: global.name,
   jobTitle: global.role,
   email: `mailto:${global.email}`,
   description: page.value?.seo?.description || page.value?.description,
   ...(siteUrl ? { url: `${siteUrl}/`, image: `${siteUrl}${global.picture?.light}` } : {}),
-  sameAs: (footer?.links || []).map((link) => link.to).filter(Boolean),
-});
+  sameAs: (footer?.links || []).map(link => link.to).filter(Boolean)
+})
 </script>
 
 <template>
@@ -63,7 +65,7 @@ useJsonLd("person", {
       </UContainer>
     </section>
 
-    <!-- Testimonials (rendered only when real testimonials exist in content/index.yml) -->
+    <!-- Testimonials (rendered only when real testimonials exist) -->
     <section
       v-if="page.testimonials?.length"
       class="border-b border-default/50"

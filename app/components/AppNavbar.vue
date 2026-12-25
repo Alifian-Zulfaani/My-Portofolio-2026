@@ -13,6 +13,7 @@ defineProps<{
 }>()
 
 const { global } = useAppConfig()
+const { t } = useLocale()
 const isMobileMenuOpen = ref(false)
 const route = useRoute()
 
@@ -43,7 +44,7 @@ watch(() => route.path, () => {
         <div class="hidden md:flex items-center">
           <UNavigationMenu
             :items="links"
-            aria-label="Main navigation"
+            :aria-label="t.nav.mainAria"
             variant="link"
             color="neutral"
             :ui="{
@@ -53,8 +54,10 @@ watch(() => route.path, () => {
           />
         </div>
 
-        <!-- Right side: Dark mode + Mobile toggle -->
-        <div class="flex items-center gap-1">
+        <!-- Right side: Language + Dark mode + Mobile toggle -->
+        <div class="flex items-center gap-2">
+          <LocaleSwitcher />
+
           <ColorModeButton />
 
           <!-- Mobile hamburger -->
@@ -64,7 +67,7 @@ watch(() => route.path, () => {
             color="neutral"
             variant="ghost"
             size="sm"
-            aria-label="Toggle menu"
+            :aria-label="t.nav.toggleMenu"
             :aria-expanded="isMobileMenuOpen"
             aria-controls="mobile-menu"
             @click="isMobileMenuOpen = !isMobileMenuOpen"
@@ -87,7 +90,7 @@ watch(() => route.path, () => {
           class="md:hidden border-t border-default pb-4 pt-2"
         >
           <nav
-            aria-label="Mobile navigation"
+            :aria-label="t.nav.mobileAria"
             class="flex flex-col gap-1"
           >
             <NuxtLink

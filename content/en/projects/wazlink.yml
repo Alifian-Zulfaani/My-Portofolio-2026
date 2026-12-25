@@ -1,0 +1,37 @@
+title: WazLink Admin
+description: Operations portal for managing WazLink users and verifying manual transfer transactions. Equipped with server-side DataTables (search, filter, sort, pagination), authenticated transfer proof verification, CSV export, JWT auth, and separate Vue 3 + Express 5 repositories.
+image: /project/wazlink.webp
+repos:
+  - label: Frontend (Vue 3)
+    url: https://github.com/Alifian-Zulfaani/wazlink-admin-fe
+  - label: Backend (Express 5)
+    url: https://github.com/Alifian-Zulfaani/wazlink-admin-be
+tags: ["Vue 3", "TypeScript", "shadcn-vue", "TanStack Table", "Express 5", "Prisma", "SQLite", "Zod"]
+date: "2026"
+order: 5
+role: Full Stack Developer
+status: Development
+category: Admin Operations Console
+overview:
+  - WazLink Admin is an internal operations console designed to monitor revenue, manage customer accounts, and audit manual bank transfer approvals from a centralized interface.
+  - "Split cleanly across two repositories: a Vue 3 + TypeScript + shadcn-vue (Reka UI) SPA frontend and a Node.js + Express 5 + Prisma ORM backend REST API."
+features:
+  - title: Dynamic KPI Dashboard
+    description: Displays revenue metrics, growth, pending approvals, approval rate, monthly target progress bar, and the 5 most recent transactions.
+    icon: i-lucide-layout-dashboard
+  - title: Server-Side DataTable
+    description: Powered by TanStack Table v8 with server-driven search, status filtering, sorting, pagination, and column visibility toggles.
+    icon: i-lucide-table
+  - title: Transfer Proof Verification
+    description: Modal preview served through an authenticated route (zoom & download), Approve confirmation, and required rejection reasons.
+    icon: i-lucide-file-check
+  - title: User Management & CSV Export
+    description: Full user CRUD, active/inactive toggles, safe deletion checks, per-user transaction history, and UTF-8 BOM CSV exports.
+    icon: i-lucide-users
+  - title: Security & Token Rotation
+    description: JWT auth with tokenVersion invalidation upon password change, rate limiting, Helmet headers, and Zod request validation.
+    icon: i-lucide-shield-check
+architecture:
+  - Responsive AdminLayout with collapsible sidebar + mobile sheet, centralized useAdminSession state, and Axios interceptors with timeouts.
+  - Layered backend design (routes → middlewares → thin controllers → services → Prisma) with authenticated upload serving (/api/v1/uploads/:filename).
+  - "Covered by automated tests: Vitest + Vue Test Utils on frontend and Vitest + Supertest integration tests on backend."

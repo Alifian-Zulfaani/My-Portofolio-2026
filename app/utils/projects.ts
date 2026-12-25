@@ -37,10 +37,25 @@ export function getProjectSlug(project: ProjectIdentity): string {
   if (project.slug) return project.slug
   const source = project.stem || project.id || ''
   return source
+    .replace(/^(en|id)\/projects\//, '')
     .replace(/^projects\//, '')
     .replace(/\.(yml|yaml)$/, '')
     .split('/')
     .pop() || ''
+}
+
+export function getBlogSlug(post: { path?: string, stem?: string, id?: string }): string {
+  const source = post.stem || post.path || post.id || ''
+  return source
+    .replace(/^\/?(en|id)\/blog\//, '')
+    .replace(/^\/?blog\//, '')
+    .replace(/\.md$/, '')
+    .split('/')
+    .pop() || ''
+}
+
+export function getBlogPath(post: { path?: string, stem?: string, id?: string }): string {
+  return `/blog/${getBlogSlug(post)}`
 }
 
 export function getProjectDemoUrl(project: ProjectLinkSource): string | undefined {

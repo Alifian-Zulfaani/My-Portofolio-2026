@@ -1,12 +1,18 @@
 <script setup lang="ts">
 // ============================================================
-// BLOG INDEX — 3-column card grid
-// Memakai BlogCard + usePageSeo yang reusable
+// BLOG INDEX — 3-column card grid (locale-aware EN/ID)
 // ============================================================
 
-const { data: page } = await useAsyncData('blog-page', () => {
-  return queryCollection('pages').path('/blog').first()
-})
+const { locale } = useLocale()
+
+const { data: page } = await useAsyncData(
+  'blog-page',
+  async () => {
+    const all = await queryCollection(locale.value === 'id' ? 'pages_id' : 'pages_en').all()
+    return all.find(item => item.path?.endsWith('/blog')) || all[0] || null
+  },
+  { watch: [locale] }
+)
 if (!page.value) {
   throw createError({
     statusCode: 404,
@@ -15,8 +21,10 @@ if (!page.value) {
   })
 }
 
-const { data: posts } = await useAsyncData('blogs', () =>
-  queryCollection('blog').order('date', 'DESC').all()
+const { data: posts } = await useAsyncData(
+  'blogs',
+  () => queryCollection(locale.value === 'id' ? 'blog_id' : 'blog_en').order('date', 'DESC').all(),
+  { watch: [locale] }
 )
 if (!posts.value) {
   throw createError({
@@ -26,7 +34,7 @@ if (!posts.value) {
   })
 }
 
-usePageSeo(page.value)
+usePageSeo(page)
 </script>
 
 <template>
@@ -50,7 +58,7 @@ usePageSeo(page.value)
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <RevealOnScroll
             v-for="(post, index) in posts"
-            :key="post.path"
+            :key="`${locale}-${getBlogSlug(post)}`"
             :delay="80 * index"
           >
             <BlogCard

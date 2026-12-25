@@ -1,15 +1,17 @@
 <script setup lang="ts">
 // ============================================================
 // PROJECT DETAIL PAGE — Dynamic case study route /projects/[slug]
-// Matches visual language of about.vue & blog/[...slug].vue
-// Reuses SkillBadge, RevealOnScroll, usePageSeo, useJsonLd
+// Locale-aware EN/ID (default EN)
 // ============================================================
 
 const route = useRoute()
+const { locale, t } = useLocale()
 const slug = computed(() => String(route.params.slug || ''))
 
-const { data: allProjects } = await useAsyncData('projects-all-ordered', () =>
-  queryCollection('projects').all()
+const { data: allProjects } = await useAsyncData(
+  'projects-all-ordered',
+  () => queryCollection(locale.value === 'id' ? 'projects_id' : 'projects_en').all(),
+  { watch: [locale] }
 )
 
 const orderedProjects = computed(() => sortProjects(allProjects.value))
@@ -40,6 +42,15 @@ const nextProject = computed(() =>
 const demoUrl = computed(() => project.value ? getProjectDemoUrl(project.value) : undefined)
 const repos = computed(() => project.value ? getProjectRepos(project.value) : [])
 
+const statusLabel = computed(() => {
+  const s = (project.value?.status || '').toLowerCase()
+  if (s === 'live') return t.value.projects.statuses.live
+  if (s === 'production') return t.value.projects.statuses.production
+  if (s === 'completed') return t.value.projects.statuses.completed
+  if (s === 'development') return t.value.projects.statuses.development
+  return project.value?.status || ''
+})
+
 const statusColor = computed(() => {
   const s = (project.value?.status || '').toLowerCase()
   if (s === 'live' || s === 'production') return 'success'
@@ -48,15 +59,17 @@ const statusColor = computed(() => {
   return 'neutral'
 })
 
-usePageSeo(project.value)
+usePageSeo(project)
 
 const config = useRuntimeConfig()
 const requestUrl = useRequestURL()
 const siteUrl = (config.public.siteUrl || '').replace(/\/$/, '')
 const projectUrl = siteUrl ? `${siteUrl}${route.path}` : requestUrl.href
-const projectImage = project.value.image
-  ? (siteUrl && project.value.image.startsWith('/') ? `${siteUrl}${project.value.image}` : project.value.image)
-  : undefined
+const projectImage = computed(() => {
+  const img = project.value?.image
+  if (!img) return undefined
+  return siteUrl && img.startsWith('/') ? `${siteUrl}${img}` : img
+})
 
 const { global } = useAppConfig()
 
@@ -68,7 +81,7 @@ useJsonLd('project-detail', {
   applicationCategory: project.value.category || 'WebApplication',
   operatingSystem: 'Web',
   url: projectUrl,
-  ...(projectImage ? { image: projectImage } : {}),
+  ...(projectImage.value ? { image: projectImage.value } : {}),
   dateCreated: project.value.date,
   author: {
     '@type': 'Person',
@@ -90,7 +103,7 @@ useJsonLd('project-detail', {
           name="i-lucide-chevron-left"
           class="size-4"
         />
-        <span>Back to Projects</span>
+        <span>{{ t.projects.backToProjects }}</span>
       </ULink>
 
       <!-- Header -->
@@ -107,7 +120,7 @@ useJsonLd('project-detail', {
           </span>
           <UBadge
             v-if="project.status"
-            :label="project.status"
+            :label="statusLabel"
             :color="statusColor"
             variant="subtle"
             size="sm"
@@ -129,13 +142,13 @@ useJsonLd('project-detail', {
             :to="demoUrl"
             target="_blank"
             rel="noopener noreferrer"
-            label="Live Demo"
+            :label="t.projects.liveDemo"
             icon="i-lucide-external-link"
             size="lg"
           />
           <UButton
             v-else
-            label="Demo belum tersedia"
+            :label="t.projects.demoUnavailable"
             icon="i-lucide-lock"
             color="neutral"
             variant="soft"
@@ -182,7 +195,7 @@ useJsonLd('project-detail', {
           <!-- Overview -->
           <section v-if="project.overview?.length">
             <h2 class="text-xl font-bold tracking-tight text-highlighted sm:text-2xl mb-4">
-              Tentang Proyek
+              {{ t.projects.overview }}
             </h2>
             <div class="space-y-4 text-sm sm:text-base leading-relaxed text-muted">
               <p
@@ -197,12 +210,12 @@ useJsonLd('project-detail', {
           <!-- Key Features -->
           <section v-if="project.features?.length">
             <h2 class="text-xl font-bold tracking-tight text-highlighted sm:text-2xl mb-5">
-              Fitur Utama
+              {{ t.projects.features }}
             </h2>
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <RevealOnScroll
                 v-for="(feature, idx) in project.features"
-                :key="feature.title"
+                :key="`${locale}-${feature.title}`"
                 :delay="60 * idx"
               >
                 <div class="h-full rounded-xl border border-default bg-elevated/40 p-5 transition-colors hover:border-primary/30 hover:bg-elevated/70">
@@ -226,7 +239,7 @@ useJsonLd('project-detail', {
           <!-- Architecture / Technical Highlights -->
           <section v-if="project.architecture?.length">
             <h2 class="text-xl font-bold tracking-tight text-highlighted sm:text-2xl mb-4">
-              Arsitektur &amp; Sorotan Teknis
+              {{ t.projects.architecture }}
             </h2>
             <ul class="space-y-3 rounded-xl border border-default bg-elevated/40 p-5 sm:p-6">
               <li
@@ -249,12 +262,12 @@ useJsonLd('project-detail', {
           <div class="rounded-2xl border border-default bg-elevated/40 p-6 space-y-6">
             <div>
               <h2 class="text-xs font-semibold text-muted uppercase tracking-wider mb-4">
-                Informasi Proyek
+                {{ t.projects.info }}
               </h2>
               <dl class="space-y-3 text-sm">
                 <div class="flex items-center justify-between gap-4">
                   <dt class="text-muted">
-                    Tahun
+                    {{ t.projects.year }}
                   </dt>
                   <dd class="font-medium text-highlighted">
                     {{ project.date }}
@@ -265,7 +278,7 @@ useJsonLd('project-detail', {
                   class="flex items-center justify-between gap-4"
                 >
                   <dt class="text-muted">
-                    Peran
+                    {{ t.projects.role }}
                   </dt>
                   <dd class="font-medium text-highlighted text-right">
                     {{ project.role }}
@@ -276,11 +289,11 @@ useJsonLd('project-detail', {
                   class="flex items-center justify-between gap-4"
                 >
                   <dt class="text-muted">
-                    Status
+                    {{ t.projects.status }}
                   </dt>
                   <dd>
                     <UBadge
-                      :label="project.status"
+                      :label="statusLabel"
                       :color="statusColor"
                       variant="subtle"
                       size="xs"
@@ -292,7 +305,7 @@ useJsonLd('project-detail', {
                   class="flex items-center justify-between gap-4"
                 >
                   <dt class="text-muted">
-                    Kategori
+                    {{ t.projects.category }}
                   </dt>
                   <dd class="font-medium text-highlighted text-right">
                     {{ project.category }}
@@ -307,7 +320,7 @@ useJsonLd('project-detail', {
               class="pt-6 border-t border-default"
             >
               <h2 class="text-xs font-semibold text-muted uppercase tracking-wider mb-3">
-                Tech Stack
+                {{ t.projects.techStack }}
               </h2>
               <div class="flex flex-wrap gap-1.5">
                 <SkillBadge
@@ -325,13 +338,13 @@ useJsonLd('project-detail', {
                 :to="demoUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                label="Akses Live Demo"
+                :label="t.projects.accessLiveDemo"
                 icon="i-lucide-external-link"
                 block
               />
               <UButton
                 v-else
-                label="Demo belum tersedia"
+                :label="t.projects.demoUnavailable"
                 icon="i-lucide-lock"
                 color="neutral"
                 variant="soft"
@@ -359,7 +372,7 @@ useJsonLd('project-detail', {
       <!-- Prev / Next Project Navigation -->
       <nav
         v-if="prevProject || nextProject"
-        aria-label="Project navigation"
+        :aria-label="t.projects.navAria"
         class="mt-16 pt-8 border-t border-default grid grid-cols-1 gap-4 sm:grid-cols-2"
       >
         <NuxtLink
@@ -372,7 +385,7 @@ useJsonLd('project-detail', {
               name="i-lucide-arrow-left"
               class="size-3.5 transition-transform group-hover:-translate-x-0.5"
             />
-            <span>Proyek Sebelumnya</span>
+            <span>{{ t.projects.prevProject }}</span>
           </p>
           <p class="font-semibold text-highlighted group-hover:text-primary transition-colors">
             {{ prevProject.title }}
@@ -389,7 +402,7 @@ useJsonLd('project-detail', {
           class="group rounded-xl border border-default bg-elevated/40 p-5 text-left sm:text-right transition-all hover:border-primary/30 hover:bg-elevated/70"
         >
           <p class="flex items-center sm:justify-end gap-1 text-xs text-muted mb-1">
-            <span>Proyek Berikutnya</span>
+            <span>{{ t.projects.nextProject }}</span>
             <UIcon
               name="i-lucide-arrow-right"
               class="size-3.5 transition-transform group-hover:translate-x-0.5"
