@@ -29,11 +29,12 @@ const projects = computed(() => sortProjects(allProjects.value).slice(0, 3))
       :action-label="t.sections.viewAll"
     />
 
-    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
       <RevealOnScroll
         v-for="(project, index) in projects"
         :key="`${locale}-${getProjectSlug(project)}`"
         :delay="80 * index"
+        class="h-full"
       >
         <ProjectCard
           :project="project"

@@ -25,11 +25,10 @@ const postPath = computed(() => getBlogPath(props.post))
 <template>
   <NuxtLink
     :to="postPath"
-    class="group overflow-hidden rounded-xl border border-default bg-elevated/40 transition-all duration-300 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-1"
-    :class="isFull ? 'flex flex-col h-full' : 'block'"
+    class="group flex h-full flex-col overflow-hidden rounded-xl border border-default bg-elevated/40 transition-all duration-300 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-1"
   >
     <!-- Image -->
-    <div class="overflow-hidden aspect-video">
+    <div class="overflow-hidden aspect-video shrink-0">
       <NuxtImg
         :src="post.image"
         :alt="post.title"
@@ -45,7 +44,10 @@ const postPath = computed(() => getBlogPath(props.post))
     </div>
 
     <!-- Content -->
-    <div :class="isFull ? 'flex flex-1 flex-col p-5' : 'p-4'">
+    <div
+      class="flex flex-1 flex-col"
+      :class="isFull ? 'p-5' : 'p-4'"
+    >
       <div
         class="flex items-center gap-2 text-muted"
         :class="isFull ? 'text-xs mb-3' : 'text-[11px] mb-1.5'"
@@ -59,14 +61,14 @@ const postPath = computed(() => getBlogPath(props.post))
       <component
         :is="headingTag"
         class="font-semibold text-highlighted group-hover:text-primary transition-colors line-clamp-2"
-        :class="isFull ? '' : 'text-sm'"
+        :class="isFull ? '' : 'text-sm min-h-[2.5rem]'"
       >
         {{ post.title }}
       </component>
 
       <p
         class="text-muted line-clamp-2"
-        :class="isFull ? 'mt-2 text-sm flex-1' : 'mt-1 text-xs'"
+        :class="isFull ? 'mt-2 text-sm flex-1' : 'mt-1.5 text-xs'"
       >
         {{ post.description }}
       </p>

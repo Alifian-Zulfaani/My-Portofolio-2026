@@ -71,11 +71,12 @@ usePageSeo(page)
           container: 'pt-0!'
         }"
       >
-        <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 items-stretch">
           <RevealOnScroll
             v-for="(project, index) in projects"
             :key="`${locale}-${getProjectSlug(project)}`"
             :delay="100 * index"
+            class="h-full"
           >
             <ProjectCard
               :project="project"

@@ -82,7 +82,12 @@ export const id: Messages = {
     getInTouch: 'Hubungi saya',
     whatsapp: 'WhatsApp',
     skills: 'Keahlian',
-    gallery: 'Galeri'
+    gallery: 'Galeri',
+    stats: {
+      projects: 'Proyek',
+      articles: 'Artikel',
+      skills: 'Keahlian'
+    }
   },
   clipboard: {
     defaultSuccess: 'Berhasil disalin ke clipboard',

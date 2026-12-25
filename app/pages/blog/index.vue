@@ -55,11 +55,12 @@ usePageSeo(page)
           container: 'pt-0!'
         }"
       >
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
           <RevealOnScroll
             v-for="(post, index) in posts"
             :key="`${locale}-${getBlogSlug(post)}`"
             :delay="80 * index"
+            class="h-full"
           >
             <BlogCard
               :post="post"

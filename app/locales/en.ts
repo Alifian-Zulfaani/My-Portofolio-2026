@@ -80,7 +80,12 @@ export const en = {
     getInTouch: 'Get in touch',
     whatsapp: 'WhatsApp',
     skills: 'Skills',
-    gallery: 'Gallery'
+    gallery: 'Gallery',
+    stats: {
+      projects: 'Projects',
+      articles: 'Articles',
+      skills: 'Skills'
+    }
   },
   clipboard: {
     defaultSuccess: 'Copied to clipboard',
