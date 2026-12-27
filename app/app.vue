@@ -59,5 +59,8 @@ provide('navigation', navigation)
       :navigation="navigation"
       :links="navLinks"
     />
+
+    <!-- Floating portfolio-scoped AI chat assistant -->
+    <PortfolioChatWidget />
   </UApp>
 </template>

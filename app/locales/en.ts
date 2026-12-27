@@ -99,6 +99,31 @@ export const en = {
   error: {
     title: 'Page not found',
     description: 'We are sorry but this page could not be found.'
+  },
+  chat: {
+    openLabel: 'Open portfolio AI assistant',
+    closeLabel: 'Close assistant',
+    resetLabel: 'Reset conversation',
+    title: 'Ask about Alifian',
+    subtitle: 'Portfolio Assistant',
+    greeting: 'Hi! Ask me anything about Alifian’s skills, experience, projects, blog articles, or how to get in touch.',
+    scopeHint: 'Scoped to portfolio topics only.',
+    placeholder: 'Ask about projects, skills, experience...',
+    sendLabel: 'Send message',
+    thinking: 'Thinking...',
+    prompts: [
+      'What is Alifian’s tech stack?',
+      'Tell me about MindLog AI',
+      'Is Alifian available for hire?'
+    ],
+    errors: {
+      notConfigured: 'AI assistant is not configured yet (missing GEMINI_API_KEY). You can reach Alifian directly via email or WhatsApp.',
+      rateLimited: 'Too many messages sent. Please wait a moment and try again.',
+      unavailable: 'The assistant is temporarily unavailable. Please try again in a moment.',
+      generic: 'Could not send your message. Please try again.'
+    },
+    contactEmail: 'Email',
+    contactWhatsapp: 'WhatsApp'
   }
 }
 

@@ -101,5 +101,30 @@ export const id: Messages = {
   error: {
     title: 'Halaman tidak ditemukan',
     description: 'Maaf, halaman yang kamu cari tidak ditemukan.'
+  },
+  chat: {
+    openLabel: 'Buka asisten AI portofolio',
+    closeLabel: 'Tutup asisten',
+    resetLabel: 'Reset percakapan',
+    title: 'Tanya soal Alifian',
+    subtitle: 'Asisten Portofolio',
+    greeting: 'Halo! Tanyakan apa saja seputar keahlian, pengalaman kerja, proyek, artikel blog, atau kontak Alifian.',
+    scopeHint: 'Khusus pertanyaan terkait portofolio ini.',
+    placeholder: 'Tanya soal proyek, skill, pengalaman...',
+    sendLabel: 'Kirim pesan',
+    thinking: 'Sedang berpikir...',
+    prompts: [
+      'Apa tech stack Alifian?',
+      'Ceritakan tentang MindLog AI',
+      'Apakah tersedia untuk proyek?'
+    ],
+    errors: {
+      notConfigured: 'Asisten AI belum dikonfigurasi (GEMINI_API_KEY belum diisi). Kamu bisa langsung hubungi Alifian lewat email atau WhatsApp.',
+      rateLimited: 'Terlalu banyak pesan dikirim. Tunggu sebentar lalu coba lagi ya.',
+      unavailable: 'Asisten sedang tidak tersedia sementara. Silakan coba lagi sebentar lagi.',
+      generic: 'Pesan gagal dikirim. Silakan coba lagi.'
+    },
+    contactEmail: 'Email',
+    contactWhatsapp: 'WhatsApp'
   }
 }

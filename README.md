@@ -103,9 +103,14 @@ my-portofolio-2026/
 ├── scripts/                # Skrip otomatisasi pengembangan
 │   └── optimize-images.mjs # Skrip kompresi & optimasi gambar otomatis menggunakan Sharp
 ├── server/                 # Endpoint server Nitro
-│   └── routes/
-│       └── sitemap.xml.ts  # Sitemap XML dinamis (halaman statis + artikel blog)
-├── .env.example            # Template env untuk NUXT_PUBLIC_SITE_URL produksi
+│   ├── api/
+│   │   └── chat.post.ts    # Endpoint AI chat portofolio (Gemini, rate-limited & scoped)
+│   ├── routes/
+│   │   └── sitemap.xml.ts  # Sitemap XML dinamis (halaman statis, proyek + artikel blog)
+│   └── utils/
+│       ├── portfolioContext.ts # Builder konteks portofolio & systemInstruction anti-injection
+│       └── rateLimit.ts    # Sliding-window rate limiter per IP
+├── .env.example            # Template env untuk NUXT_PUBLIC_SITE_URL & GEMINI_API_KEY
 ├── content.config.ts       # Definisi Zod schema untuk memvalidasi berkas di folder `content/`
 ├── eslint.config.mjs       # Konfigurasi ESLint untuk standarisasi penulisan kode
 ├── nuxt.config.ts          # Berkas konfigurasi utama Nuxt (modules, routing, css)

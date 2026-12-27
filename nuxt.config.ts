@@ -22,6 +22,8 @@ export default defineNuxtConfig({
   // Used for canonical URLs, absolute OG images, JSON-LD & sitemap.xml
   // ============================================================
   runtimeConfig: {
+    geminiApiKey: process.env.GEMINI_API_KEY || '',
+    geminiChatModel: process.env.GEMINI_CHAT_MODEL || 'gemini-2.5-flash',
     public: {
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL || ''
     }
