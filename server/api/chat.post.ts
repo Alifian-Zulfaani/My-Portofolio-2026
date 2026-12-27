@@ -65,7 +65,7 @@ async function callGemini(
         parts: [{ text: m.content }]
       })),
       generationConfig: {
-        temperature: 0.25,
+        temperature: 0.1,
         maxOutputTokens: 350
       }
     }),
