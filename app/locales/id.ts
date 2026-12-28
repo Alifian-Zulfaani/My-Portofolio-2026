@@ -102,6 +102,9 @@ export const id: Messages = {
     title: 'Halaman tidak ditemukan',
     description: 'Maaf, halaman yang kamu cari tidak ditemukan.'
   },
+  scrollToTop: {
+    label: 'Kembali ke atas'
+  },
   chat: {
     openLabel: 'Buka asisten AI portofolio',
     closeLabel: 'Tutup asisten',

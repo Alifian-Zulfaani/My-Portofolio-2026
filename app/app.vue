@@ -60,6 +60,9 @@ provide('navigation', navigation)
       :links="navLinks"
     />
 
+    <!-- Floating scroll-to-top button (stacks cleanly above AI chat) -->
+    <ScrollToTop />
+
     <!-- Floating portfolio-scoped AI chat assistant -->
     <PortfolioChatWidget />
   </UApp>

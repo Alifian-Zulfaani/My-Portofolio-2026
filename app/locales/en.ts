@@ -100,6 +100,9 @@ export const en = {
     title: 'Page not found',
     description: 'We are sorry but this page could not be found.'
   },
+  scrollToTop: {
+    label: 'Scroll to top'
+  },
   chat: {
     openLabel: 'Open portfolio AI assistant',
     closeLabel: 'Close assistant',
