@@ -1,9 +1,10 @@
 // ============================================================
-// DYNAMIC SITEMAP.XML — Auto-includes static routes, projects & blog posts
-// Uses default English collections (clean canonical routes without prefix)
+// SITEMAP.XML — Auto-includes static routes, projects & blog posts
+// Reads from build-time virtual module #internal/portfolio-data
+// (zero SQLite / better-sqlite3 runtime dependency on Vercel).
 // ============================================================
 
-import { queryCollection } from '@nuxt/content/server'
+import { portfolioData } from '#internal/portfolio-data'
 
 interface SitemapEntry {
   loc: string
@@ -20,36 +21,11 @@ const escapeXml = (value: string) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;')
 
-const toIsoDate = (date?: string | Date) => {
-  if (!date) return undefined
-  const parsed = new Date(date)
-  return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString().split('T')[0]
-}
-
-const getProjectSlug = (item: { stem?: string, id?: string }) =>
-  (item.stem || item.id || '')
-    .replace(/^(en|id)\/projects\//, '')
-    .replace(/^projects\//, '')
-    .replace(/\.(yml|yaml)$/, '')
-    .split('/')
-    .pop() || ''
-
-const getBlogSlug = (item: { path?: string, stem?: string, id?: string }) =>
-  (item.stem || item.path || item.id || '')
-    .replace(/^\/?(en|id)\/blog\//, '')
-    .replace(/^\/?blog\//, '')
-    .replace(/\.md$/, '')
-    .split('/')
-    .pop() || ''
-
-export default defineEventHandler(async (event) => {
+export default defineEventHandler((event) => {
   const config = useRuntimeConfig(event)
-  const origin = (config.public.siteUrl || getRequestURL(event).origin).replace(/\/$/, '')
+  const origin = (config.public.siteUrl || process.env.NUXT_PUBLIC_SITE_URL || getRequestURL(event).origin).replace(/\/$/, '')
 
-  const [posts, projects] = await Promise.all([
-    queryCollection(event, 'blog_en').order('date', 'DESC').all(),
-    queryCollection(event, 'projects_en').all()
-  ])
+  const { projects, blogs } = portfolioData.en
 
   const entries: SitemapEntry[] = [
     { loc: `${origin}/`, changefreq: 'weekly', priority: '1.0' },
@@ -57,19 +33,17 @@ export default defineEventHandler(async (event) => {
     { loc: `${origin}/projects`, changefreq: 'monthly', priority: '0.9' },
     { loc: `${origin}/blog`, changefreq: 'weekly', priority: '0.8' },
     ...projects
-      .map(project => getProjectSlug(project))
-      .filter(Boolean)
-      .map((slug): SitemapEntry => ({
-        loc: `${origin}/projects/${slug}`,
+      .filter(project => Boolean(project.slug))
+      .map((project): SitemapEntry => ({
+        loc: `${origin}/projects/${project.slug}`,
         changefreq: 'monthly',
         priority: '0.8'
       })),
-    ...posts
-      .map(post => ({ slug: getBlogSlug(post), lastmod: toIsoDate(post.date) }))
+    ...blogs
       .filter(post => Boolean(post.slug))
       .map((post): SitemapEntry => ({
         loc: `${origin}/blog/${post.slug}`,
-        lastmod: post.lastmod,
+        lastmod: post.date || undefined,
         changefreq: 'monthly',
         priority: '0.7'
       }))

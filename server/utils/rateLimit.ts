@@ -20,7 +20,7 @@ function getClientKey(event: H3Event): string {
     const first = forwarded.split(',')[0]?.trim()
     if (first) return first
   }
-  return event.node.req.socket.remoteAddress || 'unknown'
+  return event.node?.req?.socket?.remoteAddress || 'unknown'
 }
 
 export function checkChatRateLimit(event: H3Event): { allowed: boolean, retryAfterSec: number } {

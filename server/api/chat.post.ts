@@ -93,7 +93,8 @@ export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig(event)
 
   // 1. Origin check in production when siteUrl is configured
-  if (!isAllowedOrigin(event, config.public.siteUrl || '')) {
+  const siteUrl = (config.public.siteUrl || process.env.NUXT_PUBLIC_SITE_URL || '').trim()
+  if (!isAllowedOrigin(event, siteUrl)) {
     throw createError({ statusCode: 403, statusMessage: 'Origin not allowed' })
   }
 
@@ -108,8 +109,8 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  // 3. Validate API key configuration
-  const apiKey = (config.geminiApiKey || '').trim()
+  // 3. Validate API key configuration (fallback to process.env for serverless runtime updates)
+  const apiKey = (config.geminiApiKey || process.env.GEMINI_API_KEY || '').trim()
   if (!apiKey) {
     throw createError({
       statusCode: 503,
@@ -119,7 +120,12 @@ export default defineEventHandler(async (event) => {
   }
 
   // 4. Parse & validate request body
-  const body = await readBody<Record<string, unknown>>(event)
+  let body: Record<string, unknown> | undefined
+  try {
+    body = await readBody<Record<string, unknown>>(event)
+  } catch {
+    throw createError({ statusCode: 400, statusMessage: 'Invalid JSON body' })
+  }
   const locale: 'en' | 'id' = body?.locale === 'id' ? 'id' : 'en'
   const rawMessages = body?.messages
 
@@ -152,12 +158,12 @@ export default defineEventHandler(async (event) => {
   const firstUserIdx = messages.findIndex(m => m.role === 'user')
   const normalizedMessages = firstUserIdx >= 0 ? messages.slice(firstUserIdx) : messages
 
-  // 5. Build grounded portfolio system instruction
-  const context = await getPortfolioContext(event, locale)
+  // 5. Build grounded portfolio system instruction (build-time snapshot, zero SQLite runtime)
+  const context = getPortfolioContext(locale)
   const systemInstruction = buildPortfolioSystemPrompt(context, locale)
 
   // 6. Call Gemini with automatic model fallback
-  const primaryModel = config.geminiChatModel || 'gemini-2.5-flash'
+  const primaryModel = (config.geminiChatModel || process.env.GEMINI_CHAT_MODEL || 'gemini-2.5-flash').trim()
   const fallbackModels = [primaryModel, 'gemini-flash-latest']
     .filter((m, idx, arr) => Boolean(m) && arr.indexOf(m) === idx)
 
@@ -167,12 +173,13 @@ export default defineEventHandler(async (event) => {
       if (result.ok && result.text) {
         return { reply: result.text }
       }
+      console.error('[api/chat] Gemini call returned non-OK', { model, status: result.status })
       // Retry only on transient capacity/rate/model-not-found errors
       if (![404, 429, 500, 502, 503, 504].includes(result.status)) {
         break
       }
-    } catch {
-      // Try next fallback model
+    } catch (err) {
+      console.error('[api/chat] Gemini call threw', { model, message: err instanceof Error ? err.message : 'unknown' })
     }
   }
 

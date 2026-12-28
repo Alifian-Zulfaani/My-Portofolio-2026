@@ -12,13 +12,80 @@ interface ChatMessage {
   content: string
 }
 
+interface TextToken {
+  type: 'text' | 'bold' | 'italic' | 'code'
+  value: string
+}
+
+interface MessageBlock {
+  type: 'paragraph' | 'bullet' | 'spacer'
+  tokens: TextToken[]
+}
+
+const INLINE_TOKEN_RE = /(\*\*[^*]+\*\*|__[^_]+__|`[^`]+`|\*[^*\s][^*]*?\*)/g
+
+const parseInlineTokens = (raw: string): TextToken[] => {
+  const tokens: TextToken[] = []
+  let lastIndex = 0
+  for (const match of raw.matchAll(INLINE_TOKEN_RE)) {
+    const start = match.index ?? 0
+    if (start > lastIndex) {
+      tokens.push({ type: 'text', value: raw.slice(lastIndex, start).replace(/\*\*/g, '') })
+    }
+    const segment = match[0]
+    if ((segment.startsWith('**') && segment.endsWith('**')) || (segment.startsWith('__') && segment.endsWith('__'))) {
+      tokens.push({ type: 'bold', value: segment.slice(2, -2) })
+    } else if (segment.startsWith('`') && segment.endsWith('`')) {
+      tokens.push({ type: 'code', value: segment.slice(1, -1) })
+    } else if (segment.startsWith('*') && segment.endsWith('*')) {
+      tokens.push({ type: 'italic', value: segment.slice(1, -1) })
+    }
+    lastIndex = start + segment.length
+  }
+  if (lastIndex < raw.length) {
+    tokens.push({ type: 'text', value: raw.slice(lastIndex).replace(/\*\*/g, '') })
+  }
+  return tokens
+}
+
+const parseMessageBlocks = (content: string): MessageBlock[] => {
+  const lines = content.split(/\r?\n/)
+  const blocks: MessageBlock[] = []
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim()
+    if (!line) {
+      if (blocks.length > 0 && blocks[blocks.length - 1]?.type !== 'spacer') {
+        blocks.push({ type: 'spacer', tokens: [] })
+      }
+      continue
+    }
+
+    const bulletMatch = line.match(/^[-*•]\s+(.*)$/)
+    if (bulletMatch?.[1]) {
+      blocks.push({ type: 'bullet', tokens: parseInlineTokens(bulletMatch[1]) })
+      continue
+    }
+
+    const headingMatch = line.match(/^#{1,6}\s+(.*)$/)
+    if (headingMatch?.[1]) {
+      blocks.push({ type: 'paragraph', tokens: [{ type: 'bold', value: headingMatch[1].replace(/\*\*/g, '') }] })
+      continue
+    }
+
+    blocks.push({ type: 'paragraph', tokens: parseInlineTokens(line) })
+  }
+
+  return blocks
+}
+
 const MAX_LENGTH = 500
 const MAX_HISTORY = 12
 
 const { global } = useAppConfig()
 const { locale, t } = useLocale()
 
-const isOpen = ref(false)
+const isOpen = useState('portfolio-chat-open', () => false)
 const input = ref('')
 const isLoading = ref(false)
 const errorMessage = ref('')
@@ -224,7 +291,7 @@ onBeforeUnmount(() => {
             </button>
           </div>
 
-          <!-- Conversation messages (plain text only — zero XSS) -->
+          <!-- Conversation messages (structured Vue tokens — zero v-html / zero XSS) -->
           <div
             v-for="(msg, idx) in messages"
             :key="idx"
@@ -232,12 +299,75 @@ onBeforeUnmount(() => {
             :class="msg.role === 'user' ? 'justify-end' : 'justify-start'"
           >
             <div
-              class="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed"
+              class="max-w-[85%] break-words rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed"
               :class="msg.role === 'user'
-                ? 'rounded-tr-sm bg-primary text-white'
-                : 'rounded-tl-sm border border-default/70 bg-elevated/60 text-highlighted'"
+                ? 'whitespace-pre-wrap rounded-tr-sm bg-primary text-white'
+                : 'rounded-tl-sm border border-default/70 bg-elevated/60 text-highlighted space-y-1.5'"
             >
-              {{ msg.content }}
+              <template v-if="msg.role === 'user'">
+                {{ msg.content }}
+              </template>
+              <template v-else>
+                <template
+                  v-for="(block, bIdx) in parseMessageBlocks(msg.content)"
+                  :key="bIdx"
+                >
+                  <div
+                    v-if="block.type === 'spacer'"
+                    class="h-1"
+                    aria-hidden="true"
+                  />
+                  <div
+                    v-else-if="block.type === 'bullet'"
+                    class="flex items-start gap-2 pl-0.5"
+                  >
+                    <span
+                      class="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary"
+                      aria-hidden="true"
+                    />
+                    <span class="min-w-0">
+                      <template
+                        v-for="(tok, tIdx) in block.tokens"
+                        :key="tIdx"
+                      >
+                        <strong
+                          v-if="tok.type === 'bold'"
+                          class="font-semibold text-highlighted"
+                        >{{ tok.value }}</strong>
+                        <em
+                          v-else-if="tok.type === 'italic'"
+                          class="italic"
+                        >{{ tok.value }}</em>
+                        <code
+                          v-else-if="tok.type === 'code'"
+                          class="rounded bg-default/80 px-1 py-0.5 font-mono text-[12px] text-primary"
+                        >{{ tok.value }}</code>
+                        <template v-else>{{ tok.value }}</template>
+                      </template>
+                    </span>
+                  </div>
+                  <p v-else>
+                    <template
+                      v-for="(tok, tIdx) in block.tokens"
+                      :key="tIdx"
+                    >
+                      <strong
+                        v-if="tok.type === 'bold'"
+                        class="font-semibold text-highlighted"
+                      >{{ tok.value }}</strong>
+                      <em
+                        v-else-if="tok.type === 'italic'"
+                        class="italic"
+                      >{{ tok.value }}</em>
+                      <code
+                        v-else-if="tok.type === 'code'"
+                        class="rounded bg-default/80 px-1 py-0.5 font-mono text-[12px] text-primary"
+                      >{{ tok.value }}</code>
+                      <template v-else>{{ tok.value }}</template>
+                    </template>
+                  </p>
+                </template>
+              </template>
             </div>
           </div>
 
